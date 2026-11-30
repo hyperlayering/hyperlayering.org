@@ -1,15 +1,18 @@
-name: Biome Code Lint
+name: Code quality
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-    tags:
-      - "*"
-  pull_request:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: ""
 
 jobs:
   quality:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, 'sveltia-cms-publish')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,10 +20,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
       - name: Setup Biome
         uses: biomejs/setup-biome@v2
-        with:
-          version: "2.6.2"
       - name: Run Biome
         run: biome ci .
