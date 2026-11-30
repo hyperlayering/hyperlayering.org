@@ -26,7 +26,7 @@ let t = $derived(useTranslations(lang));
   <section class="link-grid">
     {#each linkGroups as linkGroup}
       <article>
-        <h2 class="section-header">{linkGroup.groupTitle}</h2>
+        <h2 class="section-header" translate="no">{linkGroup.groupTitle}</h2>
         <ul role="list">
           {#each linkGroup.navLinks as navLink}
             <li>
@@ -45,7 +45,7 @@ let t = $derived(useTranslations(lang));
     {/each}
   </section>
   <hr />
-  <small class="copyright">{@html t("nav.copyright")}</small>
+  <small class="copyright" translate="no">{@html t("nav.copyright")}</small>
 </footer>
 
 <style>

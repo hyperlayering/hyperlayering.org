@@ -38,6 +38,7 @@ const changeLocale = (locale: typeof lang) => {
     aria-label={t("nav.home")}
     class="brand font-wide row"
     href={getRelativeLocaleUrl(lang, "/")}
+    translate="no"
   >
     <Logo label={t("nav.home")}></Logo>
     <span class="typemark">{title}</span>
@@ -46,7 +47,7 @@ const changeLocale = (locale: typeof lang) => {
     {#each links as link}
       <a class="nav-item" href={getRelativeLocaleUrl(lang, link.href)}>{link.label}</a>
     {/each}
-    <a href={getRelativeLocaleUrl(lang, "/layer-collections")}>
+    <a translate="no" href={getRelativeLocaleUrl(lang, "/layer-collections")}>
       <button class="launch-btn">
         {t("nav.layerCollections")}
       </button>
