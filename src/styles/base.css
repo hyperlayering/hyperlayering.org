@@ -20,8 +20,12 @@
 		scroll-behavior: auto;
 		block-size: 100%;
 		font-family: "Archivo", sans-serif;
+		text-autospace: normal;
 		&:lang(ja) {
-			font-family: "Archivo", "Zen Kaku Gothic New", sans-serif;
+			font-family: "Zen Kaku Gothic New", "Archivo", sans-serif;
+			*[translate="no"] {
+				font-family: "Archivo", "Zen Kaku Gothic New", sans-serif;
+			}
 		}
 	}
 
