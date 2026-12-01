@@ -68,13 +68,13 @@ const homeContent = await getCollection("home", ({ id, data }) => {
   <main>
     <section class="auto-grid grid-lg landing">
       <div class="landing-intro stack stack--center">
-        <h1 class="header fade-slide-in">{homeContent?.data.hero.heading}</h1>
+        <h1 class="header fade-slide-in" translate="no">{homeContent?.data.hero.heading}</h1>
         <p class="subtitle fade-slide-in" style="--delay: 200ms;">
           {homeContent?.data.hero.subheading}
         </p>
         <div class="fade-in" style="--delay: 600ms;">
           <a href={getRelativeLocaleUrl(lang, "/layer-collections")}
-            ><button class="button accent"
+            ><button translate="no" class="button accent"
               >{t("nav.layerCollections")}</button
             ></a
           >
@@ -107,7 +107,7 @@ const homeContent = await getCollection("home", ({ id, data }) => {
     </article>
     <article id="about" class="about-section">
       <section class="layout stack" data-state="stack--md">
-        <h2 class="text-center font-wide">About Hyper Layering</h2>
+        <h2 class="text-center font-wide" translate="no">About Hyper Layering</h2>
         <hr />
         <div class="stack">
           {
