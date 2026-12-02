@@ -121,13 +121,13 @@ onMount(() => {
 	<nav
 		class="toc"
 		class:wide={isContainerWide === true}
-		aria-label="Table of contents"
+		aria-labelledby="toc-label"
 		data-table-of-contents
 		bind:this={tocElement}
 	>
 		{#if isContainerWide !== null}
 		{#if !isContainerWide}
-			<div class="toc-label font-bold">{label}</div>
+			<div id="toc-label" class="toc-label font-bold">{label}</div>
 		{:else}
 			<button 
 				onclick={() => (tocOpen = !tocOpen)}

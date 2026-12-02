@@ -1,6 +1,7 @@
 ---
 import "@styles/content.css";
 import TableOfContents from "@components/TableOfContents.svelte";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
 
 interface Props {
 	title: string;
@@ -8,6 +9,8 @@ interface Props {
 }
 
 const { title, tocHeaders = undefined } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <main>
@@ -28,7 +31,7 @@ const { title, tocHeaders = undefined } = Astro.props;
       <div class="content-body layout flow">
         <slot name="content" />
       </div>
-      <TableOfContents headers={tocHeaders ?? new Map()} client:only="svelte" />
+      <TableOfContents label={t("nav.toc.label")} headers={tocHeaders ?? new Map()} client:only="svelte" />
     </section>
   </article>
 </main>
