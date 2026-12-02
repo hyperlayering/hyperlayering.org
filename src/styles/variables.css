@@ -3,7 +3,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap");
 
 :root {
+	/* ==== Constants ==== */
 	--header-height: 68px;
+	/* Used to calculate CJK equivalents for "ch"-based breakpoints */
+	--archivo-ch: 0.573em; 
 
 	/* ==== Base Colors ==== */
 	--black: oklch(0.2 0.0165 255.31);
@@ -68,4 +71,11 @@
 	--timing-fast: 250ms;
 	--timing-normal: 500ms;
 	--timing-slow: 850ms;
+	
+	:lang(ja),
+	:lang(zh),
+	:lang(ko) {
+		--paragraph-width: calc(80 * var(--archivo-ch));
+		--heading-width: calc(100 * var(--archivo-ch));
+	}
 }
