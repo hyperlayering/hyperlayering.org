@@ -11,6 +11,7 @@ title: "チュートリアル1 海岸線地図表示"
 ### ファイル構造 {#file-structure}
 
 tutorial1ディレクトリに以下のファイルがあります。** チュートリアルで使うファイルのダウンロード方法を解説します。
+
 - tutrial1.html
   - SVGMapのコアプログラムファイル(SVGMapLv0.1_r17.jsおよびSVGMapLv0.1_LayerUI2_r4.js)を読み込み、SVGMapの各種APIを利用可能にする。
   - 地図表示部分を(DIVで)定義し、そこに表示するレイヤをまとめたSVGファイル(Containers.svg)を読み込む(上記SVGMapのコアプログラムにて自動的にVisibleになっているレイヤが表示される)。
@@ -30,6 +31,7 @@ tutorial1ディレクトリに以下のファイルがあります。** チュ�
 ### 使用ファイル {#files-used}
 
 本チュートリアルで使用しているファイルは以下から取得できます。
+
 - [ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/tutorial1.zip)
 - [https://svgmap.org/examples/tutorials/tutorial1/](https://svgmap.org/examples/tutorials/tutorial1/) : 地図を表示するhtmlページや地図コンテンツ
   - [imgディレクトリ](https://svgmap.org/examples/tutorials/tutorial1/img/) : アイコン等のイメージ

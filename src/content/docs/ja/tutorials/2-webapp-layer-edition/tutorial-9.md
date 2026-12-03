@@ -26,6 +26,7 @@ webAppで非同期読み込みにより、タイル分割されたメッシュ�
 イル分割されたメッシュデータを表示するチュートリアルです。読み込むメッシュデータは[チュートリアル8](../tutorial-8/index.md)と異なり、 [Gridded XYZ](../tutorial-8/index.md#gridded-xyz)タイプのデータを扱ってみます。
 
 また、[チュートリアル8](../tutorial-8/index.md)よりも大きいデータ（メッシュ数が多い、細かい）を扱います。そのためタイリングに加えて簡単なタイルピラミッドを構築し、小縮尺と大縮尺で表示するデータを変化させる機能([Level of Detail](https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics))) も実装します。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/mesh2/mesh2.html)をクリック。
 - 使用ファイルの[ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/mesh2.zip)
 
@@ -60,6 +61,7 @@ webAppで非同期読み込みにより、タイル分割されたメッシュ�
 本チュートリアルはバックエンドにDBや動的なwebサービスを配置しない、[Jamstack](https://en.wikipedia.org/wiki/Jamstack)な構成とします。
 
 取得した元データから静的なタイルぴピラミッドデータ（CSVファイル群）を生成します。生成のためのツールは[こちらに用意したmesh2tileBasic.py](https://svgmap.org/examples/tutorials/mesh2/mesh2tileBasic.py)を使います。
+
 - [mesh2tileBasic.py](https://svgmap.org/examples/tutorials/mesh2/mesh2tileBasic.py)をローカルPCに保存
 - 作業ディレクトリに`tiles` ディレクトリを用意
 - `python mesh2tileBasic.py mesh.csv`　で実行(mesh.csvはDLした元データのファイルパス)
@@ -70,6 +72,7 @@ webAppで非同期読み込みにより、タイル分割されたメッシュ�
 #### [top.csv](https://www.svgmap.org/examples/tutorials/mesh2/meshTiles/top.csv)
 
 小縮尺用のデータ（タイルピラミッドの頂点のデータ）
+
 - １行目：空白行
 - ２行目以降：
   - １桁目：自治体コード（県コード　数字２文字）
@@ -87,6 +90,7 @@ webAppで非同期読み込みにより、タイル分割されたメッシュ�
 #### [４桁の数字].csv　例: [5339.csv](https://www.svgmap.org/examples/tutorials/mesh2/meshTiles/5339.csv)
 
 大縮尺用のタイル分割されたデータ（１次メッシュ単位で分割しています）
+
 - ファイル名の[４桁の数字]：１次メッシュコード
 - １行目：１次メッシュコード
 - ２行目以降：
@@ -165,6 +169,7 @@ webAppで非同期読み込みにより、タイル分割されたメッシュ�
 ### meshTileViewer.html, meshTileViewer.js {#mesh-tile-viewer}
 
 タイルピラミッドとして分割・階層化されたメッシュデータを縮尺と表示領域に応じて読み込み、上記SVGコンテンツのDOMを操作して一個一個のメッシュをsvgのrect要素として可視化します。
+
 - onload
   - `document.addEventListener("zoomPanMap", updateLayer,false);` SVGMap.jsが伸縮スクロール時に発行する}イベントに対するハンドラを設定（伸縮スクロールに応じて表示内容を変化させるため）
   - `updateLayer();` ロード直後には上記のハンドラを直接動作させ初期表示状態をつくる

@@ -7,11 +7,13 @@ title: "チュートリアル14 WebApp Layer ベクトル地理情報サービ�
 動的にベクトルデータが生成・配信されているサービスをSVGMap.jsに結合します。ここではUSGS Hazards Programが配信している、 [世界の地震発生状況データ](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php)(GeoJSON版)を結合してみます。
 
 動的なサービスと接続してはいますが、基本的には [チュートリアル6](../../2-webapp-layer-edition/tutorial-6/index.md)との違いはありません。
+
 - 実際の動作は、 [geojson2.html](https://svgmap.org/examples/tutorials/geojson2/geojson2.html)をクリック。
 
 ## ソースコードディレクトリ {#source-code}
 
 [チュートリアル6](../../2-webapp-layer-edition/tutorial-6/index.md)に対し、以下が相違点です。
+
 - [ソースコードのディレクトリ](https://svgmap.org/examples/tutorials/geojson2/)
 - geoJsonExample2.html:
   - [USGS Earthquake Hazards Program Feed](https://earthquake.usgs.gov/earthquakes/feed/)の仕様に基づいたGeoJsonリクエスト用URLの生成とそのためのUI
@@ -21,6 +23,7 @@ title: "チュートリアル14 WebApp Layer ベクトル地理情報サービ�
 ## チュートリアル {#tutorial}
 
 動的にベクトルデータが生成・配信されているサービスをSVGMap.jsに結合します。ここではUSGS Hazards Programが配信している、[リアルタイム世界の地震発生状況データ(GeoJSON Real-time Feeds)](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php)(GeoJSON版)を結合してみます。基本的には[チュートリアル6](../../2-webapp-layer-edition/tutorial-6/index.md)との違いはありません。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/geojson2/geojson2.html)をクリック。
 - 使用ファイルの[ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/geojson2.zip)
 

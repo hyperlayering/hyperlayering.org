@@ -5,10 +5,12 @@ title: "Copy svgmapAppLayers to your own host and use it"
 ## Introduction  {#introduction}
 
 Download the contents of [svgmapAppLayers](https://github.com/svgmap/svgmapAppLayers) and copy (clone) them to a host you have prepared yourself for use. The limitations that existed when referencing GitHub Pages in the previous chapter do not apply.
+
 - [Click here](https://www.svgmap.org/examples/tutorials/ghAppLayersClone/ghAppLayers_clone.html) to see the actual operation.
   - (This sample uses only the Ministry of Land, Infrastructure, Transport and Tourism's road traffic information layers, the CSV authoring tool layer, and basemaps.)
 
 In this chapter, we will copy [the svgmapAppLayers repository](https://github.com/svgmap/svgmapAppLayers) to your own host and use it. There are no [limitations](../using-svgmapapplayers-on-github-pages/index.md#restrictions-restrictions) as in the previous chapter, but you will need to be responsible for reflecting updates to the svgmapAppLayers repository yourself.
+
 - [Click here](https://www.svgmap.org/examples/tutorials/ghAppLayersClone/ghAppLayers_clone.html) to see the actual operation.
   - This sample uses only the Ministry of Land, Infrastructure, Transport and Tourism's road traffic information layers, the CSV authoring tool layer, and basemaps.
 - The file used is a [ZIP archive file](https://www.svgmap.org/examples/tutorials/ghAppLayersClone.zip).

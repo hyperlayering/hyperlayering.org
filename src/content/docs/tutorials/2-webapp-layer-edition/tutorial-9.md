@@ -26,6 +26,7 @@ To actually use it, click on [mesh2.html](https://svgmap.org/examples/tutorials/
 This tutorial displays tiled mesh data. [Tutorial 8](../tutorial-8/index.md), we will be using [Gridded XYZ type mesh data](../tutorial-8/index.md#gridded-xyz).
 
 Furthermore, we will be dealing with larger data (more mesh count, finer detail) than in [Tutorial 8](../tutorial-8/index.md).Therefore, in addition to tiling, we will also construct a simple tile pyramid and implement a function ([Level of Detail](https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics))) that changes the data displayed at small and large scales.
+
 - [Click here](https://svgmap.org/examples/tutorials/mesh2/mesh2.html) to see how it works.
 - The file used is a [ZIP archive file](https://www.svgmap.org/examples/tutorials/mesh2.zip).
 
@@ -60,6 +61,7 @@ Furthermore, we will be dealing with larger data (more mesh count, finer detail)
 This tutorial uses a [Jamstack](https://en.wikipedia.org/wiki/Jamstack) configuration that does not deploy a database or dynamic web services in the backend .
 
 Static tile pyramid data (a set of CSV files) will be generated from the acquired raw data. The tool used for generation is [mesh2tileBasic.py](https://svgmap.org/examples/tutorials/mesh2/mesh2tileBasic.py), which is provided here .
+
 - Save [mesh2tileBasic.py](https://svgmap.org/examples/tutorials/mesh2/mesh2tileBasic.py) to your local PC
 - `tiles` Prepare a directory in the working directory.
 - `python mesh2tileBasic.py mesh.csv`　Execute (mesh.csv is the file path of the downloaded original data)
@@ -70,6 +72,7 @@ Static tile pyramid data (a set of CSV files) will be generated from the acquire
 #### [top.csv](https://www.svgmap.org/examples/tutorials/mesh2/meshTiles/top.csv)
 
 Data for small scale (data for the vertices of the tile pyramid)
+
 - 1st line: Blank line
 - From the second line onwards:
   - First digit: Local government code (prefecture code, 2 digits)
@@ -87,6 +90,7 @@ Data for small scale (data for the vertices of the tile pyramid)
 #### [4-digit number].csv Example: [5339.csv](https://www.svgmap.org/examples/tutorials/mesh2/meshTiles/5339.csv)
 
 Tile-divided data for large scale (divided at the primary mesh level).
+
 - [Four-digit number] in the filename: Primary mesh code
 - Line 1: Primary mesh code
 - From the second line onwards:
@@ -165,6 +169,7 @@ Tile-divided data for large scale (divided at the primary mesh level).
 ### meshTileViewer.html, meshTileViewer.js {#mesh-tile-viewer}
 
 The mesh data, which has been divided and layered as a tile pyramid, is loaded according to the scale and display area, and the DOM of the above SVG content is manipulated to visualize each individual mesh as an SVG rect element.
+
 - onload
   - `document.addEventListener("zoomPanMap", updateLayer,false);` Set up a handler for the event that SVGMap.js emits when scrolling to resize (to change the displayed content according to the resize scrolling).
   - `updateLayer();` Immediately after loading, the above handler is executed directly to create the initial display state.

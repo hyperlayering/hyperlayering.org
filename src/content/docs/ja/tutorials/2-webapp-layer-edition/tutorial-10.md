@@ -22,6 +22,7 @@ sidebar:
 メッシュデータ（グリッドデータ）は [ラスターデータとも呼ばれる](../tutorial-8/index.md#raster)ように、Webコンテンツとして一般的に使われるビットイメージデータ形式(PNGやJPEGなど)とほぼ同等の形式です。そこでメッシュデータを動的にビットイメージコンテンツ(PNG形式)化し、地図画面上に表示するWebAppを構築してみます。性能面でのメリットがあります。
 
 特徴的なコードはレイヤーに紐付いたwebAppにあります。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/mesh3/mesh3.html) をクリック。
 - 使用ファイルの [ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/mesh3.zip)
 
@@ -36,6 +37,7 @@ sidebar:
 データ形式としては、カンマ区切りでなく空白文字区切り 一つのRaw（桁）が１行で終結せず、２５５文字で改行される点が注意点です
 
 データの内容としては、グリッドデータの原点の定義と、それをビットイメージ画像として可視化したときの原点との違いに注意が必要です。（下記２点）
+
 - Y(緯度)軸の向きが逆のため、元のラスターデータの原点は南端、ビットイメージの原点は上端、
 - ラスターデータの原点は、それをビットイメージとして可視化したときのピクセルの中心位置なのに対し、ビットイメージを配置するときの原点はピクセルの左上隅
 
@@ -68,6 +70,7 @@ sidebar:
 ### [rasterMesh.html](https://svgmap.org/examples/tutorials/mesh3/rasterMesh.html), [rasterMesh.js](https://svgmap.org/examples/tutorials/mesh3/rasterMesh.js) {#raster-mesh}
 
 読み込んだテキストのラスターデータを用いてビットイメージを動的に生成、これを紐付けられたrasterMesh.svgに張り付けて可視化します。
+
 - `onload=async function()`
   - `await buildData()` メッシュデータを読み込みグローバル変数に保存する非同期関数
   - `var duri = buildImage()`

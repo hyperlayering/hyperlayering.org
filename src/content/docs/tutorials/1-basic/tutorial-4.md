@@ -10,6 +10,7 @@ This is a tutorial that overlays some bitmap image maps onto the contents of Tut
 ### File Structure {#file-structure}
 
 The file structure is as follows:
+
 - [The tutrial4 directory](https://www.svgmap.org/examples/tutorials/tutorial4/tutorial4.html) contains the following files.
   - [tutorial4.html](https://www.svgmap.org/examples/tutorials/tutorial4/tutorial4.html)
     - HTML for Tutorial 4. Same content as tutrial1.html.
@@ -30,6 +31,7 @@ The file structure is as follows:
 ### tutorial4.html {#tutorial4-html}
 
 Basically the same as [tutorial2b.html](../tutorial-2b/index.md) used in Tutorial 2b .
+
 - Loads the SVGMap core program file (SVGMapLv0.1_r18module.js) and makes various SVGMap APIs available.
 - Load CSS for layer list UI
 - Define the map display area (using a DIV) and load an SVG file (Containers.svg) that contains the layers to be displayed there (layers that are automatically made visible in the SVGMap core program above will be displayed).
