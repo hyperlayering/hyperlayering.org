@@ -10,6 +10,7 @@ In the previous chapter, we used tiles that had already been created, but here w
 ### File Structure {#file-structure}
 
 The file structure is as follows:
+
 - The [tutorial3b](https://www.svgmap.org/examples/tutorials/tutorial3b/) directory contains the following files:
   - https://www.svgmap.org/examples/tutorials/tutorial3b/
 - Using svgMapTools, some of the Global Map Japan data was converted into tiled SVGMap content.
@@ -42,6 +43,7 @@ The file structure is as follows:
 Generates tiled content for an SVGMap from a Shapefile.
 
 Below is an example run on Windows.
+
 - `cd [PATH_TO_DATA]`
 - `mkdir roadl`
 - `mkdir coastl`
@@ -56,6 +58,7 @@ Below is an example run on Windows.
 - `Transfer all contents of [PATH_TO_DATA]\coastl, [PATH_TO_DATA]\roadl, [PATH_TO_DATA]\builtup to the host.`
 
 Note:
+
 - [PATH_TO_TOOLS] is the tools directory of svgMapTools
 - [PATH_TO_DATA] is the directory where you extracted the downloaded data
 - builtupp_jpn and builtupa_jpn do not generate bit image tiles for small scales because the data size is not large (tiling is not actually necessary).

@@ -27,7 +27,6 @@ We also showcased KDDI Corporation’s disaster response map board and disaster 
 
 ![](/assets/updates/hyper-layered-map-at-bosai-kokutai-2026/bosaikokutai2026_dinobooth.webp)
 
-
 ## Discussing the Present and Future of HLMap
 
 On October 18, WebDINO Japan hosted a session in collaboration with the Hyper Layering Community. The session was titled **“Connecting Distributed Disaster Information for Resilient Infrastructure: HLMap for Everyday Life and Disaster Response.”**
@@ -42,5 +41,6 @@ Rather than simply building separate systems for disaster response, how can we c
 
 **The presentation materials and session recording are available online.**
 **If you are interested in the topics covered during the session, please take a look.**
+
 - [BOSAI Kokutai 2026 — Official Session Page](https://bosai-kokutai.jp/2026/s-54/)
 - [BOSAI Kokutai 2026 — Presentation Materials](https://hyperlayering.github.io/presentations/bosaiKokutai2026/)

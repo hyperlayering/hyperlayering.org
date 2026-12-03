@@ -13,6 +13,7 @@ SVGMapはハイパーレイヤリングアーキテクチャを持つため、 [
 クロスオリジンアクセスのケースと、CORSのエラー発生の可能性を下表に示します。
 
 **svgmapjsにおけるクロスオリジンアクセスによるエラー**
+
 | クロスオリジンアクセスするコンテンツの種類       | コンテンツの処理                                                                                                                                                                  | CORSエラー発生の可能性 |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | ビットイメージ(タイルを含む)                     | 重ね合わせ                                                                                                                                                                        | 発生しない             |
@@ -46,11 +47,13 @@ SVGMapはハイパーレイヤリングアーキテクチャを持つため、 [
 プロキシ経由のクロスオリジンアクセスの対応を容易にするためのいくつかの機能がSVGMap.jsに備わっています。
 
 SVGMap.jsがクロスオリジンアクセスを必要とするケースは主に3つあります。
+
 1. ビットイメージ(含タイル)データの図法変換
 2. ラスターGIS
 3. webAppレイヤーでの独自の通信
 
 (1) と (2) はSVGMap.jsの管理下でクロスオリジンアクセスを行う必要があるもので、SVGMap.jsの初期化時にクロスオリジンアクセスのための設定（クロスオリジンアクセスのためのプロキシの設定）を行うAPIが用意されています。
+
 - [解説書#プロキシの設定](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.97.E3.83.AD.E3.82.AD.E3.82.B7.E3.81.AE.E8.A8.AD.E5.AE.9A)
 - [解説書#setProxyURLFactory](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#setProxyURLFactory)
 - [解説書#setImageProxy](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#setImageProxy)
@@ -62,6 +65,7 @@ SVGMap.jsがクロスオリジンアクセスを必要とするケースは主�
 一方、3.は各レイヤーのwebApp ( [webApp Layer](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.82.A6.E3.82.A7.E3.83.96.E3.82.A2.E3.83.97.E3.83.AA.E3.82.B1.E3.83.BC.E3.82.B7.E3.83.A7.E3.83.B3.E3.81.AB.E3.82.88.E3.82.8B.E5.8B.95.E7.9A.84.E3.81.AA.E5.9C.B0.E5.9B.B3.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E3.81.A8.E3.80.81.E3.81.9D.E3.81.AE.E3.83.8F.E3.82.A4.E3.83.91.E3.83.BC.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.AA.E3.83.B3.E3.82.B0) ) が、レイヤーのコンテンツを生成するためのデータ(例えばjson形式の独自データ)を取得するときに(fetchやXMLHttpRequest等を使い)クロスオリジンアクセスするケースで、厳密にはSVGMap.jsが関与しない処理です。このようなクロスオリジンアクセスに対するケアは、基本的に個々のレイヤーwebAppの開発者が行う必要があります。
 
 しかしプロキシ経由のアクセスを行う場合、先の1.2.のケース用に使用するプロキシを全レイヤー共通のプロキシとしても利用する場合が考えられ、この時にはSVGMap.jsの初期化で設定したプロキシを共通の関数で呼び出せる関数が用意されています。
+
 - [解説書#getCORSURL](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#getCORSURL)
 
 getCORSURLの使用法は [後の章で紹介](../cross-origin-access/index.md)します。
@@ -95,6 +99,7 @@ svgMap.setProxyURLFactory(null,null,null, corsProxy.getURLfunction(), true); // 
 **corsProxyMoule.js**
 
 初期化を容易に行うためのライブラリをご紹介します。 [gitHub](https://github.com/svgmap/svgmapjs/blob/main/CorsProxyModule.js)
+
 - 初期化を容易に行うためのライブラリをご紹介します。
   - pxUrl : プロキシのURL
     - directURLls : [プロキシを使用しないURLのリスト]

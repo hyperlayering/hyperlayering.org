@@ -9,6 +9,7 @@ title: "チュートリアル3b タイリング (svgMapToolsを用いた静的�
 ### ファイル構造 {#file-structure}
 
 ファイル構造は以下の通りです：
+
 - ファイル構成は[tutorial3bディレクトリ](https://www.svgmap.org/examples/tutorials/tutorial3b/)ディレクトリに以下のファイルがあります。
   - https://www.svgmap.org/examples/tutorials/tutorial3b/
 - svgMapToolsを使って、地球地図 日本のデータのうちいくつかをタイリングされたSVGMapコンテンツに変換。
@@ -41,6 +42,7 @@ title: "チュートリアル3b タイリング (svgMapToolsを用いた静的�
 Shapefileから、SVGMapのタイリングされたコンテンツを生成します。
 
 以下はWindowsで実行した例です。
+
 - `cd [PATH_TO_DATA]`
 - `mkdir roadl`
 - `mkdir coastl`
@@ -55,6 +57,7 @@ Shapefileから、SVGMapのタイリングされたコンテンツを生成し�
 - `[PATH_TO_DATA]\coastl, [PATH_TO_DATA]\roadl, [PATH_TO_DATA]\builtupの内容を、全てホストに転送`
 
 Note:
+
 - [PATH_TO_TOOLS]はsvgMapToolsのtoolsディレクトリ
 - [PATH_TO_DATA]はダウンロードしたデータを解凍したディレクトリ
 - builtupp_jpnおよびbuiltupa_jpnは、データサイズが大きくないので、小縮尺用のビットイメージタイルを生成していません。（タイリングも実際には不要です）

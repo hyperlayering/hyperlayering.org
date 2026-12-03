@@ -9,6 +9,7 @@ We will display the [Web Map Service (WMS)](https://ja.wikipedia.org/wiki/Web_Ma
 Let's try using the [GEBCO Web Service](https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/) ( [global topographic map including the ocean floor](https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%B4%8B%E6%B0%B4%E6%B7%B1%E7%B7%8F%E5%9B%B3) ).
 
 First, let's simply display the map content, regardless of the elastic scrolling. This is basically the same as what we did in [Tutorial 4](../../1-basic/tutorial-4/index.md). We just set the query part of the URL according to the WMS specifications.
+
 - Click [wms1.html](https://svgmap.org/examples/tutorials/wms1/wms1.html) to see it in action .
   - (Note: It may take some time for the WMS to generate and distribute the map.)
 
@@ -23,6 +24,7 @@ First, let's simply display the map content, regardless of the elastic scrolling
 This section explains the most basic method of connecting to [the GEBCO Web Service](https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/) , which distributes map data based on [the WMS (Web Map Service)](https://en.wikipedia.org/wiki/Web_Map_Service) specification, which dynamically generates map data for a specified area , and displaying map data.
 
 On the client side, there is no dynamic code implemented, such as JavaScript, and it simply displays a static bit image. Therefore, there is almost no difference from [Tutorial 4](../../1-basic/tutorial-4/index.md).
+
 - Click [here](https://svgmap.org/examples/tutorials/wms1/wms1.html) to see it in action.
 - [ZIP archive file](https://www.svgmap.org/examples/tutorials/wms1.zip) of used files
 
@@ -43,6 +45,7 @@ In [Tutorial 4](../../1-basic/tutorial-4/index.md), we only briefly explained th
 #### WMS query parameters
 
 For details about WMS, please [refer to the specifications](https://www.ogc.org/standards/wms) . Here we will provide the main points.
+
 - Fixed parameters The following are parameters that basically never change when obtaining a bit image of a map.
   - `request=GetMap`
   - `service=WMS`
@@ -76,6 +79,7 @@ Ysvg = 0 * Xgeo - 1 * Ygeo + 0 ⇒ Ysvg = -Ygeo
 The Y axis is important to note. It is inverted (the Y axis in computer graphics points downward, whereas the normal Y axis points upward). This means that when placing graphics in SVG coordinates, the origin position is also reversed (in geographic coordinates, the origin is at the southern end, but in SVG coordinates, the origin is at the northern end).
 
 With that in mind, let's look at the properties of the image element.
+
 - `xlink:href="[WMSクエリパラメータが設定されたGEVBCO WMSのURL]"`
 - `x="120"` Origin of the X axis = Longitude of the easternmost point (easternmost point is 120°)
 - `y="-50"` Origin of the Y axis = negative latitude of the northernmost point (northernmost point is 50°)

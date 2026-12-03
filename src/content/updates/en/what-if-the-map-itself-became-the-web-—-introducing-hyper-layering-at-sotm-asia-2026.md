@@ -28,4 +28,5 @@ Hyper Layering aims to make it possible to combine not only map data, but also t
 In this keynote, I shared this idea with the OpenStreetMap community through the question, **“What if the Map itself became the Web?”** It was also a valuable opportunity for us to reflect on the future direction of Hyper Layering.
 
 The slides and demo are available online. If you are interested in the topics covered in the talk or would like to see the demonstrations, please take a look. **The video also includes Japanese captions.**
+
 - **Slides and Demo:** [SotM Asia 2026 — What if the Map itself became the Web?](https://hyperlayering.github.io/presentations/SOTMasia2026/)

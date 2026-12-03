@@ -9,6 +9,7 @@ title: "チュートリアル12 WMSの利用"
 [GEBCO Web Service](https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/) ( [海底を含む全球地形図](https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%B4%8B%E6%B0%B4%E6%B7%B1%E7%B7%8F%E5%9B%B3) )を使ってみます。
 
 まずは伸縮スクロールとは関係なく、地図コンテンツを単に表示させてみます。これは [チュートリアル4](../../1-basic/tutorial-4/index.md)と行っていることは基本的に同じです。WMSのスペックに従ってURLのクエリパートを設定するだけです。
+
 - 実際の動作は、 [wms1.html](https://svgmap.org/examples/tutorials/wms1/wms1.html) をクリック。
   - Note: WMSが地図を生成配信するまでに少々時間がかかります）
 
@@ -23,6 +24,7 @@ title: "チュートリアル12 WMSの利用"
 指定した領域の地図データを動的に生成する仕様 [WMS(Web Map Service)](https://en.wikipedia.org/wiki/Web_Map_Service)に基づいて地図データを配信する [GEBCO Web Service](https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/) と接続し、地図データを表示する最も基本的な方法を説明します。
 
 クライアント側では特にjavascript等による動的なコードの実装なしに、単に静的なビットイメージを表示するだけのものです。したがって[チュートリアル4](../../1-basic/tutorial-4/index.md)との違いはほぼありません。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/wms1/wms1.html) をクリック。
 - 使用ファイルの[ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/wms1.zip)
 
@@ -43,6 +45,7 @@ image要素を使って、ビットイメージをSVGMapコンテンツに配置
 #### WMSのクエリパラメータ
 
 WMSの詳細は [仕様書を参照](https://www.ogc.org/standards/wms) してください。ここでは要点を述べます。
+
 - 決め打ちパラメータ　以下は地図のビットイメージを取得する際に基本的に常時変わらないパラメータです。
   - `request=GetMap`
   - `service=WMS`
@@ -76,6 +79,7 @@ Ysvg = 0 * Xgeo - 1 * Ygeo + 0 ⇒ Ysvg = -Ygeo
 要注意はY軸です。軸が反転していること（コンピュータグラフィックスのY軸は下向きなのに対して、通常のY軸は上向き）です。 これに伴ってグラフィックスをSVGの座標に配置するときに、原点の位置も反対側になります。（地理座標上では南端が原点ですが、SVGの座標では北端が原点）
 
 以上に留意して、image要素のプロパティを見ていきます。
+
 - `xlink:href="[WMSクエリパラメータが設定されたGEVBCO WMSのURL]"`
 - `x="120"` X軸の原点　＝　東端の経度（東端は120°）
 - `y="-50"` Y軸の原点　＝　北端の緯度をマイナスにした値（北端は50°）

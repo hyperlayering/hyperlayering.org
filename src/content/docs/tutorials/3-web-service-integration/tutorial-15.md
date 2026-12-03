@@ -7,6 +7,7 @@ title: "Tutorial 15: WebApp Layer Elastic Scrolling Compatible Vector Geographic
 We will connect a service that dynamically generates and distributes vector data to SVGMap.js. Unlike the previous chapter, each time you scroll, the data corresponding to the display area is retrieved from the service and displayed.
 
 Here we will integrate [the Geoname Service API](https://www.nrcan.gc.ca/maps-tools-and-publications/maps/geographical-names-canada/application-programming-interface-api/9249) (Canadian place name data service) provided by Natural Resources Canada .
+
 - To see it in action, click on [vectorService1.html](https://svgmap.org/examples/tutorials/vectorService1/vectorService1.html).
   - (Note: It may take some time for the service to generate and distribute the data.)
 
@@ -23,6 +24,7 @@ Here we will integrate [the Geoname Service API](https://www.nrcan.gc.ca/maps-to
 This example integrates a service that dynamically generates and distributes vector data into SVGMap.js. Unlike [Tutorial 14](../tutorial-14/index.md) , this example retrieves and displays data from the service according to the display area each time you scroll. While [Tutorial 14](../tutorial-14/index.md) used a geoJson data service, this example uses CSV data.
 
 [The service to be combined is the Geoname Service API](https://www.nrcan.gc.ca/maps-tools-and-publications/maps/geographical-names-canada/application-programming-interface-api/9249) (Canadian geographic name data service) provided by Natural Resources Canada .
+
 - [Click here](https://svgmap.org/examples/tutorials/vectorService1/vectorService1.html) to see it in action .
 - [ZIP archive file](https://www.svgmap.org/examples/tutorials/vectorService1.zip) of used files
 
@@ -59,6 +61,7 @@ This is a bit complicated, so I will summarize the parts of the API provided by 
 **Query parameters to use**
 
 This time we will use the following two.
+
 - bbox West, South, East, and North coordinates (World Geodetic System degrees) separated by commas
 - num Maximum number to output
 - .csv extension Although it is not strictly a query parameter, specifying the extension in the path will allow the specified media to be delivered. (The default is html.) In this example, we will use CSV.
@@ -67,6 +70,7 @@ This time we will use the following two.
 **Data delivered**
 
 CSV data based on the query parameters will be returned. The first line is the schema line, and data follows on the second line. It appears to have the following columns. The latitude and longitude columns can be used to place point features on the map, and the name column can be used to set their titles. The other columns can be displayed as properties when you click on a symbol. When retrieving the data, it appears that data containing commas may be escaped with double quotes.
+
 - id
 - name
 - language.code

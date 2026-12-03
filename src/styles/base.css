@@ -12,15 +12,15 @@
 	}
 
 	html {
-		color-scheme: light dark;
-		font-size: var(--font-base);
-		color: var(--text-secondary);
-		background-color: var(--bg-primary);
+		block-size: 100%;
 		scrollbar-gutter: stable;
 		scroll-behavior: auto;
-		block-size: 100%;
 		font-family: "Archivo", sans-serif;
+		font-size: var(--font-base);
+		color: var(--text-secondary);
 		text-autospace: normal;
+		color-scheme: light dark;
+		background-color: var(--bg-primary);
 		&:lang(ja) {
 			font-family: "Zen Kaku Gothic New", "Archivo", sans-serif;
 			*[translate="no"] {
@@ -482,10 +482,10 @@ small,
 	&[data-state*="card--clickable"] {
 		position: relative;
 		cursor: pointer;
+		outline: 0px solid var(--_border-color);
+		transition-duration: var(--timing-fast);
 		transition-property: background-color, outline;
 		transition-behavior: allow-discrete;
-		transition-duration: var(--timing-fast);
-		outline: 0px solid var(--_border-color);
 
 		&:hover,
 		&:focus-within {
@@ -517,20 +517,20 @@ small,
 	--button-color: var(--bg-tertiary);
 	--text-color: var(--text-main);
 	--hover-color: oklch(from var(--button-color) l c h / 0.8);
+	min-width: fit-content;
+	padding: var(--space-xxs) var(--space-sm);
+	font-weight: bold;
+	color: var(--text-color);
+	cursor: pointer;
+	outline: 2px solid var(--text-main);
+	outline-offset: -1.5px;
 
 	background-color: var(--button-color);
-	color: var(--text-color);
+	border: 0;
 
 	/* Base button styling */
 	border-radius: var(--round-lg);
-	padding: var(--space-xxs) var(--space-sm);
-	outline: 2px solid var(--text-main);
-	outline-offset: -1.5px;
 	box-shadow: none;
-	border: 0;
-	font-weight: bold;
-	cursor: pointer;
-	min-width: fit-content;
 	transition: all var(--timing-fastest) ease-in;
 	transition-behavior: allow-discrete;
 

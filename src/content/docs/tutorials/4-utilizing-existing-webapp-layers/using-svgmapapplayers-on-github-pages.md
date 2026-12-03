@@ -177,6 +177,7 @@ svgMap.setProxyURLFactory(null,null,null, corsProxy.getURLfunction(), true); // 
 ### Preparing a proxy {#preparing-a-proxy}
 
 This time, we'll set up a simple proxy using PHP on a hosting service that supports PHP.
+
 - The line // Set acceptable referer criteria sets a simple restriction that only allows access from the domain where this HTML is located (svgmap.org).
 - For more details, please refer to [the simple proxy implementation example](https://www.svgmap.org/wiki/index.php?title=%E5%8D%98%E7%B4%94%E3%81%AA%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E5%AE%9F%E8%A3%85%E4%BE%8B).
 

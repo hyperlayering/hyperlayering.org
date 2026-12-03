@@ -13,6 +13,7 @@ Because SVGMap has a hyper-layering architecture, the client SVGMap framework we
 The table below shows cross-origin access cases and the possibility of CORS errors occurring.
 
 **Error due to cross-origin access in svgmapjs**
+
 | Types of content accessed cross-origin                   | Content Processing                                                                                                                                                                         | Possible CORS error |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
 | Bitimage (including tiles)                               | Overlay                                                                                                                                                                                    | Does not occur      |
@@ -46,11 +47,13 @@ Open the SVGMap page in a web browser and check the console or network screen of
 SVGMap.js has several features that make it easier to support cross-origin access through proxies.
 
 There are three main cases where SVGMap.js requires cross-origin access:
+
 1. Projection conversion of bit image (including tiles) data
 2. Raster GIS
 3. Proprietary communication in the webApp layer
 
 (1) and (2) require cross-origin access to be performed under the management of SVGMap.js, and an API is provided to configure cross-origin access (proxy settings for cross-origin access) when SVGMap.js is initialized.
+
 - [Manual#Proxy settings](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.97.E3.83.AD.E3.82.AD.E3.82.B7.E3.81.AE.E8.A8.AD.E5.AE.9A)
 - [Reference#setProxyURLFactory](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#setProxyURLFactory)
 - [Manual#setImageProxy](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#setImageProxy)
@@ -62,6 +65,7 @@ There are three main cases where SVGMap.js requires cross-origin access:
 On the other hand, case 3 is a case where each layer's webApp ( [webApp Layer](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.82.A6.E3.82.A7.E3.83.96.E3.82.A2.E3.83.97.E3.83.AA.E3.82.B1.E3.83.BC.E3.82.B7.E3.83.A7.E3.83.B3.E3.81.AB.E3.82.88.E3.82.8B.E5.8B.95.E7.9A.84.E3.81.AA.E5.9C.B0.E5.9B.B3.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E3.81.A8.E3.80.81.E3.81.9D.E3.81.AE.E3.83.8F.E3.82.A4.E3.83.91.E3.83.BC.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.AA.E3.83.B3.E3.82.B0) ) performs cross-origin access (using fetch, XMLHttpRequest, etc.) to obtain data (for example, custom data in JSON format) to generate the layer's content, and strictly speaking, this is a process that does not involve SVGMap.js. Care for this type of cross-origin access must basically be taken by the developer of each individual layer's webApp.
 
 However, when accessing via a proxy, it is possible that the proxy used for cases 1 and 2 above will also be used as a proxy common to all layers, and in this case there is a function that can call the proxy set during SVGMap.js initialization using a common function.
+
 - [Reference#getCORSURL](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#getCORSURL)
 
 We will show how to use getCORSURL [in a later chapter](../cross-origin-access/index.md).
@@ -95,6 +99,7 @@ svgMap.setProxyURLFactory(null,null,null, corsProxy.getURLfunction(), true); // 
 **corsProxyMoule.js**
 
 Here is a library to make initialization easier. [gitHub](https://github.com/svgmap/svgmapjs/blob/main/CorsProxyModule.js)
+
 - corsProxy.setService(pxUrl , directURLls , useAnonProxy, requireEncoding)
   - pxUrl: Proxy URL
     - directURLls: [List of URLs that do not use the proxy]

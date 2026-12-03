@@ -5,10 +5,12 @@ title: "独自ホストにsvgmapAppLayersをコピーして利用"
 ## はじめに  {#introduction}
 
 [svgmapAppLayers](https://github.com/svgmap/svgmapAppLayers) の内容をダウンロードし、独自に用意したホストにコピー（クローン）して利用します。前章のGitHub Pagesの参照であった制限は生じません。
+
 - 実際の動作は[こちら](https://www.svgmap.org/examples/tutorials/ghAppLayersClone/ghAppLayers_clone.html) をクリック
   - (このサンプルでは、国交省道路交通情報のレイヤー群と、CSVオーサリングツールレイヤー、basemapsのみを使用しています)
 
 本章では、[svgmapAppLayers](https://github.com/svgmap/svgmapAppLayers)リポジトリを自分のホストにコピーして使用します。 前章の[制限事項](../using-svgmapapplayers-on-github-pages/index.md#制限事項-restrictions)はありませんが、svgmapAppLayersリポジトリのアップデートの反映は自身で行う必要があります。
+
 - 実際の動作は[こちら](https://www.svgmap.org/examples/tutorials/ghAppLayersClone/ghAppLayers_clone.html) をクリック
   - このサンプルでは、国交省道路交通情報のレイヤー群と、CSVオーサリングツールレイヤー、basemapsのみを使用しています
 - 使用ファイルの [ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/ghAppLayersClone.zip)
