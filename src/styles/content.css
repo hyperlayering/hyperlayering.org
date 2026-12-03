@@ -3,13 +3,13 @@
 	container-type: inline-size;
 
 	& #content-body-wrapper {
-		anchor-name: --content-body;
-		container-type: inline-size;
-		container-name: content-body;
 		display: grid;
 		grid-template-columns: 1fr minmax(min(var(--paragraph-width), 100%), 1fr) 1fr;
 		gap: var(--space-sm);
 		margin: var(--space-md);
+		anchor-name: --content-body;
+		container-name: content-body;
+		container-type: inline-size;
 
 		@container (width <= calc(80ch * 1.75)) {
 			display: flex;
