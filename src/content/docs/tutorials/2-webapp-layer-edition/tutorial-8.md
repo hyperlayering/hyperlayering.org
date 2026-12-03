@@ -24,7 +24,6 @@ To actually do it, click on [mesh1.html](https://svgmap.org/examples/tutorials/m
 - [Click here](https://svgmap.org/examples/tutorials/mesh1/mesh1.html) to see how it works.
 - The file used is a [ZIP archive file](https://www.svgmap.org/examples/tutorials/mesh1.zip).
 
-
 ### What is mesh data? {#what-is-mesh-data}
 
 Mesh data has a data structure in which data is arranged on an equally spaced grid, and is also called grid data. In a program, it can be treated as two-dimensional array data and its metadata (such as information about the origin and grid spacing).
@@ -32,6 +31,7 @@ Mesh data has a data structure in which data is arranged on an equally spaced gr
 In Japan, regional standard meshes are commonly used for determining mesh intervals, origins, and numbering rules for each mesh. ( [See References 1](https://www.biodic.go.jp/kiso/col_mesh.html) , [2](https://www.stat.go.jp/data/mesh/m_tuite.html) , [and 3](https://ja.wikipedia.org/wiki/%E5%9C%B0%E5%9F%9F%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5). Note that regional standard meshes are not a data format for mesh data.)
 
 **10x8 meshData (X0=xx,Y0=yy,interval=ii)**
+
 | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
 | Val0,0 | Val1,0 | Val2,0 | Val3,0 | Val4,0 | Val5,0 | Val6,0 | Val7,0 | Val8,0 | Val9,0 |
@@ -83,6 +83,7 @@ X2,Y2,Value22
 ```
 
 Note that in Gridded XYZ, the order of the records does not matter. Additionally, if there is no data at a grid point, that record can be omitted. Depending on the data, records with duplicate X and Y values (i.e., unnormalized data) may be swapped. A key feature of this format is that it allows for such representation even when the data is not normalized.
+
 - [Please also refer to the following](https://gdal.org/drivers/raster/xyz.html):
 
 Example of a data format conversion tool: [https://gdal.org/programs/gdal_grid.html](https://gdal.org/programs/gdal_grid.html)
@@ -90,6 +91,7 @@ Example of a data format conversion tool: [https://gdal.org/programs/gdal_grid.h
 #### Data formats used in this tutorial
 
 We will use a text-encoded raster format.
+
 - Header row (first row)
 - Comma-separated, two-dimensional array data (second row onwards)
   - Each mesh cell contains a single value [real number] (multiple values, such as temperature and humidity, are not allowed)
@@ -259,6 +261,7 @@ minX:124.1539312,maxX:145.7870748,minY:24.33444293,maxY:45.51431213,partX:100,pa
 ### ArrayMesh.html, ArrayMesh.js {#array-mesh}
 
 Load the mesh data and visualize each individual mesh as an SVG `rect` element.
+
 - `addEventListener(“load”, async function(){..` : Load mesh data via the fetch API after the web app loads
   - The mesh data is stored in `csvLines[]` as strings separated by line breaks
 - `getCsvProps(headerLine)`: Load the header row

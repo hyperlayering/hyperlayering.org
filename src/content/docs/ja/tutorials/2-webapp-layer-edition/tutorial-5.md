@@ -13,6 +13,7 @@ sidebar:
 ### ファイル構造 {#file-structure}
 
 ファイル構造は以下の通りです：
+
 - ファイル構成は[tutorial5](https://www.svgmap.org/examples/tutorials/tutorial5) ディレクトリに以下のファイルがあります。
   - [Tutorial5.html](https://www.svgmap.org/examples/tutorials/tutorial5/tutorial5.html)
     - チュートリアル5用のhtml。tutrial2b.htmlと同様の内容。
@@ -111,6 +112,7 @@ WebApp Layerの名の通り、レイヤーに紐付けられるのはjavascript�
 外部のOpenStreetMapを表示するためのWebAppが紐付けられたSVG Mapコンテンツレイヤーファイル。
 
 SVGMap.jsの持つ [WebApp Layer機構](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.82.A6.E3.82.A7.E3.83.96.E3.82.A2.E3.83.97.E3.83.AA.E3.82.B1.E3.83.BC.E3.82.B7.E3.83.A7.E3.83.B3.E3.81.AB.E3.82.88.E3.82.8B.E5.8B.95.E7.9A.84.E3.81.AA.E5.9C.B0.E5.9B.B3.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E3.81.A8.E3.80.81.E3.81.9D.E3.81.AE.E3.83.8F.E3.82.A4.E3.83.91.E3.83.BC.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.AA.E3.83.B3.E3.82.B0) を活用します。
+
 - SVGコンテンツのドキュメント要素(svg要素)のdata-controller属性でウェブアプリケーション(javascriptコードが載ったhtmlコンテンツ)を参照することで、SVGMapコンテンツのレイヤーにウェブアプリを紐づけます。
   - #exec=hiddenOnLayerLoad ハッシュは、同ウェブアプリケーションを非表示状態で起動させます。 [解説書#レイヤー固有のUI](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E5.9B.BA.E6.9C.89.E3.81.AEUI) の詳細を参照
 - ウェブアプリでDOMを直接生成するので、コンテンツの中身はほとんど空になっています。
@@ -127,7 +129,6 @@ SVGMap.jsの持つ [WebApp Layer機構](https://www.svgmap.org/wiki/index.php?ti
 ### dynamicOSM_r11.html, dynamicOSM_r11.js {#dynamicosm-r11}
 
 dynamicOSM_r11.svgに紐付けられたwebApp [レイヤー固有のUI](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E5.9B.BA.E6.9C.89.E3.81.AEUI) です。レイヤーに紐付けられたwebAppでは、 [独自のAPI](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E6.8B.A1.E5.BC.B5API) が利用できます
-
 
 [OpenStreetMap(OSM)](https://www.openstreetmap.org/) は縮尺に応じたピラミッド状の256×256ピクセルのタイルに分割された、[ピラミッド状のイメージ](https://satakagi.github.io/mapsForWebWS2020-docs/imgs/tile_pyramid.png) を配信しています。 ([OSM Slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames),[OSM ZoomLevels](https://wiki.openstreetmap.org/wiki/Zoom_levels))
 

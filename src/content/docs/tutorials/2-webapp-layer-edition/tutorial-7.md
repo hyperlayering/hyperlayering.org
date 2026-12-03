@@ -7,6 +7,7 @@ sidebar:
 ## Introduction  {#introduction}
 
 This tutorial demonstrates how to load a tiled CSV Point geometry file into a web application using asynchronous loading, convert it to an SVGMap DOM using the SVGMap framework library, and then display it.
+
 - To see the actual operation, click on [tiling1.html](https://svgmap.org/examples/tutorials/tiling1/tiling1.html).
 
 ### Source Code {#source-code}
@@ -24,6 +25,7 @@ This tutorial demonstrates how to load a tiled CSV Point geometry file into a we
 ## Tutorial {#tutorial}
 
 This approach avoids using dynamic mechanisms like a DBMS in the backend, instead tiling relatively large vector data (in this case, point geometry data) to create content that can be comfortably used as a WebMap/GIS. This type of design is called [vector tiling](https://en.wikipedia.org/wiki/Vector_tiles) in the GIS world, but it's more commonly known as a [Jamstack pattern](https://en.wikipedia.org/wiki/Jamstack).
+
 - [Click here](https://svgmap.org/examples/tutorials/tiling1/tiling1.html) to see how it works .
 - The file used is a [ZIP archive file](https://www.svgmap.org/examples/tutorials/tiling1.zip).
 

@@ -7,6 +7,7 @@ title: チュートリアル15 WebApp Layer 伸縮スクロールに応じたベ
 動的にベクトルデータが生成・配信されているサービスをSVGMap.jsに結合します。前章と異なり、伸縮スクロールする度にその表示領域に応じたデータをサービスから取得して表示します。
 
 ここではNatural Resources Canadaが提供している、[Geoname Service API](https://www.nrcan.gc.ca/maps-tools-and-publications/maps/geographical-names-canada/application-programming-interface-api/9249) (カナダの地名データサービス)を結合してみます。
+
 - 実際の動作は、[vectorService1.html](https://svgmap.org/examples/tutorials/vectorService1/vectorService1.html)をクリック。
   - （Note: サービスがデータを生成配信するまでに少々時間がかかります）
 
@@ -23,6 +24,7 @@ title: チュートリアル15 WebApp Layer 伸縮スクロールに応じたベ
 動的にベクトルデータが生成・配信されているサービスをSVGMap.jsに結合します。[チュートリアル14](../tutorial-14/index.md)に対して、こちらは伸縮スクロールする度にその表示領域に応じたデータをサービスから取得して表示します。また[チュートリアル14](../tutorial-14/index.md)はgeoJsonデータのサービスでしたがこちらはCSVデータです。
 
 結合するサービスはNatural Resources Canadaが提供している、[Geoname Service API](https://www.nrcan.gc.ca/maps-tools-and-publications/maps/geographical-names-canada/application-programming-interface-api/9249)(カナダの地名データサービス)です。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/vectorService1/vectorService1.html)をクリック。
 - 使用ファイルの[ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/vectorService1.zip)
 
@@ -59,6 +61,7 @@ title: チュートリアル15 WebApp Layer 伸縮スクロールに応じたベ
 **使用するクエリパラメータ**
 
 今回は以下の二つを使います。
+
 - bbox 西、南、東、北の座標(世界測地系の度の値)をカンマ区切りで指定
 - num 出力する最大数
 - .csv拡張子　厳密にはクエリパラメータではありませんが、パス部の拡張子を設定することで指定したメディアが配信されます。（デフォルトはhtml）今回はCSVを使うことにします。
@@ -67,6 +70,7 @@ title: チュートリアル15 WebApp Layer 伸縮スクロールに応じたベ
 **配信されるデータ**
 
 クエリパラメータに基づいたCSVデータが返信されます。1行目がスキーマ行２行目以降にデータ続きます。以下のカラムがあるようです。latitude、longitudeカラムで地図上にPointフィーチャを設置、nameカラムでそのタイトルを設置できそうです。その他のカラムはシンボルをクリックしたときにプロパティとして表示できるでしょう。データを取得してみると、カンマを含むデータがダブルクォーテーションでエスケープされていることがあるようです。
+
 - id
 - name
 - language.code

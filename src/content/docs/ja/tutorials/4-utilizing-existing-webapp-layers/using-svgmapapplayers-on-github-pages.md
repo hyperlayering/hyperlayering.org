@@ -177,6 +177,7 @@ svgMap.setProxyURLFactory(null,null,null, corsProxy.getURLfunction(), true); // 
 ### プロキシーの準備 {#preparing-a-proxy}
 
 今回はPHPが使えるホスティング上でPHPによる簡易プロキシーを設定することにします
+
 - // Set acceptable referer criteria　の行は、このhtmlのあるドメイン(svgmap.org)からのアクセスみに受け付ける簡単な制限を設定しています。
 - 詳しくは [単純なプロキシ実装例](https://www.svgmap.org/wiki/index.php?title=%E5%8D%98%E7%B4%94%E3%81%AA%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E5%AE%9F%E8%A3%85%E4%BE%8B)を参照ください。
 

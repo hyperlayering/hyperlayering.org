@@ -7,11 +7,13 @@ title: "Tutorial 14: WebApp Layer Vector Geographic Information Service Integrat
 We will integrate a service that dynamically generates and distributes vector data into SVGMap.js. Here, we will integrate the [global earthquake occurrence data (GeoJSON version) distributed by the USGS Hazards Program](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php).
 
 Although it connects to dynamic services, there is no fundamental difference from [Tutorial 6](../../2-webapp-layer-edition/tutorial-6/index.md).
+
 - To see it in action, click [geojson2.html](https://svgmap.org/examples/tutorials/geojson2/geojson2.html).
 
 ## Source Code {#source-code}
 
 [Compared to Tutorial 6](../../2-webapp-layer-edition/tutorial-6/index.md), the following differences apply:
+
 - [Source code directory](https://svgmap.org/examples/tutorials/geojson2/)
 - geoJsonExample2.html:
   - Generates a URL for GeoJson requests based on [the USGS Earthquake Hazards Program Feed specification and provides a UI for doing so](https://earthquake.usgs.gov/earthquakes/feed/).
@@ -21,6 +23,7 @@ Although it connects to dynamic services, there is no fundamental difference fro
 ## Tutorial {#tutorial}
 
 We will integrate a service that dynamically generates and distributes vector data into SVGMap.js. Here, we will integrate [real-time global earthquake occurrence data (GeoJSON Real-time Feeds)](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) (GeoJSON version) distributed by the USGS Hazards Program. There are basically no differences from [Tutorial 6](../tutorial-14/index.md).
+
 - [Click here](https://svgmap.org/examples/tutorials/geojson2/geojson2.html) to see it in action .
 - [ZIP archive file](https://www.svgmap.org/examples/tutorials/geojson2.zip) of used files
 

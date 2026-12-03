@@ -9,6 +9,7 @@ title: "チュートリアル4 Bitmapイメージ地図表示"
 ### ファイル構造 {#file-structure}
 
 ファイル構造は以下の通りです：
+
 - ファイル構成は[tutrial4ディレクトリ](https://www.svgmap.org/examples/tutorials/tutorial4/tutorial4.html)ディレクトリに以下のファイルがあります。
   - [tutorial4.html](https://www.svgmap.org/examples/tutorials/tutorial4/tutorial4.html)
     - チュートリアル4用のhtml。tutrial1.htmlと同様の内容。
@@ -29,6 +30,7 @@ title: "チュートリアル4 Bitmapイメージ地図表示"
 ### tutorial4.html {#tutorial4-html}
 
 基本的に[チュートリアル2b](../tutorial-2b/index.md)で使用したtutorial2b.htmlと同様。
+
 - SVGMapのコアプログラムファイル(SVGMapLv0.1_r18module.js)を読み込み、SVGMapの各種APIを利用可能にする。
 - レイヤーリストUI用のCSSを読み込み
 - 地図表示部分を(DIVで)定義し、そこに表示するレイヤをまとめたSVGファイル(Containers.svg)を読み込む(上記SVGMapのコアプログラムにて自動的にVisibleになっているレイヤが表示される)。

@@ -9,6 +9,7 @@ title: "チュートリアル2c OpenStreetMapとPOI(空港)表示　(レイヤ�
 ### ファイル構造 {#file-structure}
 
 ファイル構造は以下の通りです：
+
 - tutorial2cディレクトリには以下のファイルが含まれています。
   - [tutorial2c.html](https://www.svgmap.org/examples/tutorials/tutorial2c/tutorial2c.html)
 - Container.svgで参照している背景地図を、Coastline.svgからdynamicOSM_r11.svgに置き換えています。
@@ -86,6 +87,7 @@ This is the same as [Tutorial 2B](../tutorial-2b/index.md#tutorial2bhtml-tutoria
 前章ではCoastline.svgの代わりにdynamicOSM_r11.svgを置き換えましたが、レイヤー機能を用いればユーザ側でUIから複数ある背景地図を選ぶことができます。
 
 また、同じ方法で、上乗せ情報を複数設置し、切り替えて利用できるようにすることもできます。
+
 - 実際の動作は[こちら](http://svg2.mbsrv.net/examples/tutorials/tutorial2c/tutorial2c_add.html)をクリック。
   - 画面左上のレイヤーリストUIをクリックすると、2個の背景地図が選べるようになっています。
 - 使用ファイルは[こちら](https://svg2.mbsrv.net/examples/tutorials/tutorial2c/)
@@ -99,6 +101,7 @@ This is the same as [Tutorial 2B](../tutorial-2b/index.md#tutorial2bhtml-tutoria
 ### Container_add.svg {#container_add-svg}
 
 **animation** 要素がポイントです。（他に差異はありません）
+
 - 背景地図用のコンテンツのための**animation**要素を複数設定する
 - **title**属性を背景地図ごとに異なる名前にする
 - **Class** 属性

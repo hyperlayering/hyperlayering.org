@@ -7,6 +7,7 @@ sidebar:
 ## はじめに  {#introduction}
 
 webAppで非同期読み込みによりタイル分割されたCSVのPointジオメトリファイルを読み込み、SVGMapフレームワークのライブラリを使ってSVGMapコンテンツのDOMに変換し表示するチュートリアルです。
+
 - 実際の動作は、[tiling1.html](https://svgmap.org/examples/tutorials/tiling1/tiling1.html)をクリック。
 
 ### ソースコード {#source-code}
@@ -24,6 +25,7 @@ webAppで非同期読み込みによりタイル分割されたCSVのPointジオ
 ## チュートリアル {#tutorial}
 
 バックエンドにDBMSなどの動的な機構を持たせず、比較的大きなサイズのベクトルデータ（ここではポイントジオメトリデータを扱います）をタイル分割しWebMap/GISとして快適に利用できるコンテンツにします。このようなデザインはGISの世界では[ベクトルタイル](https://en.wikipedia.org/wiki/Vector_tiles)と呼ばれますが、より一般には[Jamstack pattern](https://en.wikipedia.org/wiki/Jamstack)と呼ばれるパターンの一種でしょう。
+
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/tiling1/tiling1.html)をクリック。
 - 使用ファイルの [ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/tiling1.zip).
 

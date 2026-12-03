@@ -24,7 +24,6 @@ webAppで非同期読み込みにより、2次元配列形式のメッシュデ�
 - 実際の動作は、[こちら](https://svgmap.org/examples/tutorials/mesh1/mesh1.html) をクリック。
 - 使用ファイルの [ZIPアーカイブファイル](https://www.svgmap.org/examples/tutorials/mesh1.zip).
 
-
 ### メッシュデータとは {#what-is-mesh-data}
 
 メッシュデータは、等間隔のグリッド上にデータが並んだデータの構造を持っており、グリッドデータとも呼ばれます。 プログラム上では、二次元配列データとそのメタデータ（原点とグリッド間隔の情報など）として扱えます。
@@ -32,6 +31,7 @@ webAppで非同期読み込みにより、2次元配列形式のメッシュデ�
 日本では、メッシュ間隔と原点、および各メッシュへの附番規則として、地域基準メッシュがよく用いられています。 [参考１](https://www.biodic.go.jp/kiso/col_mesh.html) , [参考２](https://www.stat.go.jp/data/mesh/m_tuite.html) , [参考３](https://ja.wikipedia.org/wiki/%E5%9C%B0%E5%9F%9F%E3%83%A1%E3%83%83%E3%82%B7%E3%83%A5)（なお、地域基準メッシュはメッシュデータのデータ形式ではない）
 
 **10x8 meshData (X0=xx,Y0=yy,interval=ii)**
+
 | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    | ---    |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
 | Val0,0 | Val1,0 | Val2,0 | Val3,0 | Val4,0 | Val5,0 | Val6,0 | Val7,0 | Val8,0 | Val9,0 |
@@ -83,6 +83,7 @@ X2,Y2,Value22
 ```
 
 ここで、Gridded XYZではレコードの並びの順番は問いません。また、格子点にデータが無い場合はそのレコードは省略をできます。データによってはX,Y値が重複するデータ（正規化されていないデータ）が交換されることもあります。このように正規化されていなくても記述できることが特徴的と言えます。
+
 - [こちらも参考にしてください。](https://gdal.org/drivers/raster/xyz.html):
 
 データ形式構造間の変換ツールの例： [https://gdal.org/programs/gdal_grid.html](https://gdal.org/programs/gdal_grid.html)
@@ -90,6 +91,7 @@ X2,Y2,Value22
 #### 本チュートリアルのデータ形式
 
 テキスト符号化したRaster形式を用いることにします。
+
 - ヘッダ行（最初の1行）
 - カンマ区切り、2次元配列データ（2行目以降）
   - 一個のメッシュに対して一個の値が入る[実数](温度と湿度など複数の値は許容されない)
@@ -260,6 +262,7 @@ minX:124.1539312,maxX:145.7870748,minY:24.33444293,maxY:45.51431213,partX:100,pa
 ### ArrayMesh.html, ArrayMesh.js {#array-mesh}
 
 メッシュデータを読み込み、一個一個のメッシュをsvgのrect要素として可視化します。
+
 - `addEventListener(“load”, async function(){..` : webAppロード後 fetchAPIでメッシュデータを読み込み
   - メッシュデータは１行ごとに切り分けられた文字列として、csvLines[]に格納
 - `getCsvProps(headerLine)`: ヘッダ行を読み込み

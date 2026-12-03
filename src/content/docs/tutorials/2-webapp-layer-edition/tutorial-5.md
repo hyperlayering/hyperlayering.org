@@ -13,6 +13,7 @@ This tutorial demonstrates how to create a layer using [OpenStreetMap's tile pyr
 ### File Structure {#file-structure}
 
 The file structure is as follows:
+
 - [the tutorial5](https://www.svgmap.org/examples/tutorials/tutorial5) directory contains the following files.
   - [Tutorial5.html](https://www.svgmap.org/examples/tutorials/tutorial5/tutorial5.html)
     - HTML for Tutorial 5. Same content as tutorial2b.html.
@@ -111,6 +112,7 @@ The file used is a [ZIP archive file](https://www.svgmap.org/examples/tutorials/
 An SVG map content layer file with a web application linked to display an external OpenStreetMap.
 
 We will utilize [the WebApp Layer mechanism](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.82.A6.E3.82.A7.E3.83.96.E3.82.A2.E3.83.97.E3.83.AA.E3.82.B1.E3.83.BC.E3.82.B7.E3.83.A7.E3.83.B3.E3.81.AB.E3.82.88.E3.82.8B.E5.8B.95.E7.9A.84.E3.81.AA.E5.9C.B0.E5.9B.B3.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E3.81.A8.E3.80.81.E3.81.9D.E3.81.AE.E3.83.8F.E3.82.A4.E3.83.91.E3.83.BC.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.AA.E3.83.B3.E3.82.B0) provided by SVGMap.js .
+
 - By referencing the web application (HTML content containing JavaScript code) in the data-controller attribute of the SVG content's document element (svg element), the web application is linked to the SVGMap content layer.
   - The #exec=hiddenOnLayerLoad hash will launch the web application in a hidden state. See [the documentation](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E5.9B.BA.E6.9C.89.E3.81.AEUI) for details on layer-specific UI.
 - Because the DOM is generated directly in the web application, the content is mostly empty.
@@ -127,7 +129,6 @@ We will utilize [the WebApp Layer mechanism](https://www.svgmap.org/wiki/index.p
 ### dynamicOSM_r11.html, dynamicOSM_r11.js {#dynamicosm-r11}
 
 [This](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E3.83.AC.E3.82.A4.E3.83.A4.E3.83.BC.E5.9B.BA.E6.9C.89.E3.81.AEUI) is a webApp ( layer-specific UI ) linked to dynamicOSM_r11.svg . WebApps linked to layers allow the use of [their own APIs](https://www.svgmap.org/wiki/index.php?title=%E8%A7%A3%E8%AA%AC%E6%9B%B8#.E6.8B.A1.E5.BC.B5API).
-
 
 [OpenStreetMap](https://www.openstreetmap.org/) (OSM) delivers a [pyramidal image](https://satakagi.github.io/mapsForWebWS2020-docs/imgs/tile_pyramid.png) divided into 256x256 pixel tiles according to the map scale . ([OSM Slippy map tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames),[OSM ZoomLevels](https://wiki.openstreetmap.org/wiki/Zoom_levels))
 
