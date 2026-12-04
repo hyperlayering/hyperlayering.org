@@ -16,6 +16,12 @@
 	--sl-color-black: var(--black);
 
 	--sl-font: "Archivo", "Zen Kaku Gothic New", sans-serif;
+	:lang(ja) {
+		--sl-font: "Zen Kaku Gothic New", "Archivo", sans-serif;
+		*[translate="no"] {
+			--sl-font: "Archivo", "Zen Kaku Gothic New", sans-serif;
+		}
+	}
 }
 /* Light mode colors. */
 :root[data-theme="light"] {
