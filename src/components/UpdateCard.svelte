@@ -35,6 +35,9 @@ let updateLinkElement: HTMLAnchorElement | null = $state(null);
   <a bind:this={updateLinkElement} href={url} class="link-unstyled"
     ><h2 class="title">{title}</h2></a
   >
+  <div class="tags">
+    <span class="tag">Test Tag</span>
+  </div>
   <p class="body">{description}</p>
   <div class="row details">
     <p class="post-author">{author}</p>
