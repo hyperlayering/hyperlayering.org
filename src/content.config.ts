@@ -2,7 +2,7 @@
 import { defineCollection } from "astro:content";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const urlOrPath = z.string().refine(
@@ -18,6 +18,10 @@ const urlOrPath = z.string().refine(
 	},
 	{ message: 'Must be an http(s) URL or a local path starting with "/"' },
 );
+
+const tags = defineCollection({
+	loader: file("src/content/tags.json"),
+})
 
 const update = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/updates" }),
