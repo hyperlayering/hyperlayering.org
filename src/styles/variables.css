@@ -6,33 +6,82 @@
 	--header-height: 68px;
 
 	/* ==== Base Colors ==== */
-	--black: oklch(0.2 0.0165 255.31);
-	--dark-grey: oklch(0.25 0.0165 255.31);
-	--mid-grey: oklch(0.35 0.0165 255.31);
-	--dim-grey: oklch(0.55 0 0);
-	--light-grey: oklch(0.7 0 0);
-	--mid-white: oklch(0.85 0 0);
-	--off-white: oklch(0.95 0 0);
-	--white: oklch(0.98 0 0);
+	--white: #fff;
+	--black: #000;
+
+	--neutral-50: oklch(0.98 0 0);
+	--neutral-100: oklch(0.95 0 0);
+	--neutral-150: oklch(0.9 0 0);
+	--neutral-200: oklch(0.85 0 0);
+	--neutral-250: oklch(0.8 0 0);
+	--neutral-300: oklch(0.75 0 0);
+	--neutral-350: oklch(0.7 0 0);
+	--neutral-400: oklch(0.65 0 0);
+	--neutral-450: oklch(0.6 0 0);
+	--neutral-500: oklch(0.55 0 0);
+	--neutral-550: oklch(0.5 0 0);
+	--neutral-600: oklch(0.45 0 0);
+	--neutral-650: oklch(0.4 0 0);
+	--neutral-700: oklch(0.35 0 0);
+	--neutral-750: oklch(0.3 0 0);
+	--neutral-800: oklch(0.25 0 0);
+	--neutral-850: oklch(0.2 0 0);
+	--neutral-900: oklch(0.15 0 0);
+
+
+	--space-50: oklch(0.98 0.0165 255.31);
+	--space-100: oklch(0.95 0.0165 255.31);
+	--space-150: oklch(0.9 0.0165 255.31);
+	--space-200: oklch(0.85 0.0165 255.31);
+	--space-250: oklch(0.8 0.0165 255.31);
+	--space-300: oklch(0.75 0.0165 255.31);
+	--space-350: oklch(0.7 0.0165 255.31);
+	--space-400: oklch(0.65 0.0165 255.31);
+	--space-450: oklch(0.6 0.0165 255.31);
+	--space-500: oklch(0.55 0.0165 255.31);
+	--space-550: oklch(0.5 0.0165 255.31);
+	--space-600: oklch(0.45 0.0165 255.31);
+	--space-650: oklch(0.4 0.0165 255.31);
+	--space-700: oklch(0.35 0.0165 255.31);
+	--space-750: oklch(0.3 0.0165 255.31);
+	--space-800: oklch(0.25 0.0165 255.31);
+	--space-850: oklch(0.2 0.0165 255.31);
+	--space-900: oklch(0.15 0.0165 255.31);
+
+	--green-250: oklch(0.8 0.1864 151.37);
+	--green-300: oklch(0.75 0.1864 151.37);
+	--green-350: oklch(0.6988 0.1864 151.37);
+	--green-400: oklch(0.65 0.1864 151.37);
+	--green-450: oklch(0.60 0.1864 151.37);
+	--green-500: oklch(0.55 0.1864 151.37);
+	--green-550: oklch(0.50 0.1864 151.37);
+
 	--blue: oklch(0.6988 0.1864 252.372);
 	--purple: oklch(0.6988 0.1864 325.529);
 	--green: oklch(0.6988 0.1864 151.37);
 	--red: oklch(0.6988 0.1864 24.41);
 	--accent: var(--green);
 	--accent-text: var(--dark-grey);
+	--danger: var(--red);
 
 	/* ==== UI Colors ==== */
-	--text-main: light-dark(var(--black), var(--white));
-	--text-secondary: light-dark(var(--dark-grey), var(--mid-white));
-	--text-tertiary: light-dark(var(--mid-grey), var(--light-grey));
+	--text-main: light-dark(var(--space-850), var(--neutral-50));
+	--text-secondary: light-dark(var(--space-750), var(--neutral-150));
+	--text-tertiary: light-dark(var(--space-600), var(--neutral-300));
 	--text-accent: light-dark(
 		oklch(from var(--green) calc(l - 0.2) c h),
 		var(--green)
 	);
-	--accent-pair-text: var(--black);
-	--bg-primary: light-dark(var(--white), var(--black));
-	--bg-secondary: light-dark(var(--off-white), var(--dark-grey));
-	--bg-tertiary: light-dark(var(--mid-white), var(--mid-grey));
+	--accent-pair-text: var(--space-850);
+	--bg-primary: light-dark(var(--neutral-50), var(--space-850));
+	--bg-secondary: light-dark(var(--neutral-150), var(--space-750));
+	--bg-tertiary: light-dark(var(--neutral-250), var(--space-650));
+
+	--border-active: light-dark(var(--space-850), var(--neutral-50));
+	--border-primary: light-dark(var(--neutral-100), var(--space-800));
+	--border-secondary: light-dark(var(--neutral-200), var(--space-700));
+	--border-tertiary: light-dark(var(--neutral-300), var(--space-600));
+	--border-contrast: light-dark(var(--space-700), var(--neutral-200));
 
 	/* ==== Spacing ==== */
 	--space-xxs: 0.25rem;
@@ -47,6 +96,11 @@
 	--round-md: 1rem;
 	--round-lg: 2rem;
 	--round-full: 100%;
+
+	/* ==== Borders ==== */
+
+	--border-thin: 1px;
+	--border-base: 2px;
 
 	/* ==== Typography ==== */
 	--font-xs: clamp(0.7rem, 0.6rem + 0.25vw, 0.625rem);
