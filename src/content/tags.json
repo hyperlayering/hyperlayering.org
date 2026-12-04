@@ -1,0 +1,38 @@
+[
+	{
+		"en": {
+			"label": "Presentations",
+			"id": "d699d581-c319-4dee-acf8-9ff3c8e676c5",
+			"description": ""
+		},
+		"ja": {
+			"label": "プレゼンテーション",
+			"id": "d699d581-c319-4dee-acf8-9ff3c8e676c5",
+			"description": ""
+		}
+	},
+	{
+		"en": {
+			"label": "Development",
+			"id": "2e33d100-d938-4037-b235-683adb3e9790",
+			"description": "Updates on the development of HLA or HLMap."
+		},
+		"ja": {
+			"label": "開発",
+			"id": "2e33d100-d938-4037-b235-683adb3e9790",
+			"description": "HLA または HLMap の開発に関する最新情報。"
+		}
+	},
+	{
+		"en": {
+			"label": "Layer Collections",
+			"id": "a671a34b-10e9-40d4-a9d2-fae1bd7ad9e8",
+			"description": ""
+		},
+		"ja": {
+			"label": "レイヤーコレクション",
+			"id": "a671a34b-10e9-40d4-a9d2-fae1bd7ad9e8",
+			"description": ""
+		}
+	}
+]

@@ -64,6 +64,18 @@ collections:
         widget: text
         i18n: true
         maxlength: 250
+      - name: tags
+        label: Tags
+        widget: list
+        field:
+          name: tagId
+          label: Tag
+          widget: relation
+          collection: tags
+          value_field: "{{id}}"
+          display_fields: [label]
+          search_fields: [label, description]
+          dropdown_threshold: 1
       - name: showToc
         label: Show Table of Contents
         comment: Use Table of Contents for long posts only.
@@ -88,6 +100,14 @@ collections:
           - bulleted-list
           - numbered-list
           - quote
+    table_columns:
+      - title
+      - date
+      - author
+    sortable_fields: 
+      - title
+      - { field: date, label: Date, default_sort: desc }
+      - author
   - name: authors
     label: Authors
     label_singular: Author
@@ -111,6 +131,30 @@ collections:
         i18n: duplicate
       - name: bio
         label: Bio
+        widget: text
+        maxlength: 250
+        required: false
+        i18n: true
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    icon: label
+    duplicate: false
+    file: src/content/tags.json
+    identifier_field: label
+    format: json
+    i18n: true
+    fields:
+      - name: label
+        label: Label
+        widget: string
+        i18n: true
+      - name: id
+        label: Tag UUID
+        widget: uuid
+        i18n: duplicate
+      - name: description
+        label: Description
         widget: text
         maxlength: 250
         required: false
