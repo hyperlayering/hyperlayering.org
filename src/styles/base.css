@@ -560,6 +560,16 @@ small,
 	}
 }
 
+.tag {
+	padding: var(--space-xxs) var(--space-xs);
+	font-size: var(--font-xs);
+	background-color: var(--bg-tertiary);
+	border: var(--border-base);
+	border-radius: var(--round-xs);
+	[data-state="large"] {
+	}
+}
+
 .inline {
 	display: inline;
 }
