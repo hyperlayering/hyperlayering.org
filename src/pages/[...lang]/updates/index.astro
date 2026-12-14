@@ -6,6 +6,7 @@ import { defaultLang, languages } from "@i18n/ui";
 import { getLangFromUrl, useTranslations } from "@i18n/utils.ts";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getAuthor } from "@utils/authors";
+import { getTags } from "@utils/tags";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -45,8 +46,9 @@ export async function getStaticPaths() {
       </div>
       <section class="layout stack stack--sm updates-wrapper">
         {
-          updates.map((post) => {
+          updates.map(async (post) => {
             const [, updateId] = post.id.split("/");
+            const parsedTags = getTags(post.data.tagIds);
             return (
               <UpdateCard
                 client:only="svelte"
@@ -54,6 +56,7 @@ export async function getStaticPaths() {
                 description={post.data.description}
                 author={post.data.author}
                 date={post.data.date}
+                tags={parsedTags}
                 url={getRelativeLocaleUrl(lang, `/updates/${updateId}`)}
                 lang={lang}
               />

@@ -1,10 +1,14 @@
 <script lang="ts">
+import type { CollectionEntry } from "astro:content";
+import type { Locale } from "@i18n/ui";
+import { defaultLang } from "@i18n/ui";
 import RightArrow from "./Icons/RightArrow.svelte";
 
 interface UpdateCardProps {
 	title: string;
 	author: string;
 	description: string;
+	tags?: Array<CollectionEntry<"tags">>;
 	date: Date;
 	url: string;
 	lang: string;
@@ -14,6 +18,7 @@ let {
 	title,
 	author,
 	description,
+	tags = [],
 	date,
 	url,
 	lang = "en",
@@ -33,12 +38,16 @@ let updateLinkElement: HTMLAnchorElement | null = $state(null);
       updateLinkElement.click();
   }}
 >
+  {#if tags.length > 0}
+  <div class="tags">
+    {#each tags as tag}
+      <span class="tag">{lang === defaultLang ? tag.data.label : tag.data[lang as Locale]?.label || tag.data.label}</span>
+    {/each}
+  </div>
+  {/if}
   <a bind:this={updateLinkElement} href={url} class="link-unstyled"
     ><h2 class="title">{title}</h2></a
   >
-  <div class="tags">
-    <span class="tag">Test Tag</span>
-  </div>
   <p class="body">{description}</p>
   <div class="row details">
     <p class="post-author">{author}</p>
