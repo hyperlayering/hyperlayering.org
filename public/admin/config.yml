@@ -23,6 +23,12 @@ media_libraries:
           quality: 100
         svg:
           optimize: true
+  cloudflare_r2:
+    access_key_id: abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+    bucket: presentations
+    account_id: abcdef1234567890abcdef1234567890
+    public_url: presentations.hyperlayering.org
+    prefix: sveltia-uploads/
 
 i18n:
   structure: multiple_folders
@@ -207,6 +213,35 @@ collections:
           - bulleted-list
           - numbered-list
           - quote
+  - divider: true
+  - name: presentations
+    label: Presentations
+    label_singular: Presentation
+    icon: slideshow
+    folder: src/content/presentations
+    media_folder: "{{media_folder}}/presentations/{{slug}}"
+    public_folder: "{{public_folder}}/presentations/{{slug}}"
+    preview_path: "/{{locale}}/presentations/{{slug}}"
+    i18n: true
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        i18n: true
+      - name: date
+        label: Presentation Date
+        widget: datetime
+        type: date
+        i18n: duplicate
+      - name: videos
+        label: Presentation Videos
+        widget: list
+        i18n: duplicate
+        fields:
+          - name: videoFile
+            label: Video File
+            widget: string
+            i18n: true
   - divider: true
   - name: pages
     label: Pages
