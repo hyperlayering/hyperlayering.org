@@ -74,7 +74,7 @@ const homeContent = await getCollection("home", ({ id, data }) => {
         </p>
         <div class="fade-slide-in" style="--delay: 800ms;">
           <a href={getRelativeLocaleUrl(lang, "/layer-collections")}
-            ><button translate="no" class="button accent"
+            ><button translate="no" class="button" data-button-type="accent" data-button-size="large"
               >{t("nav.layerCollections")}</button
             ></a
           >
