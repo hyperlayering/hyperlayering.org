@@ -28,6 +28,7 @@ export const ui = {
 		"nav.resources.naming-branding": "Naming & Branding Guidelines",
 		"nav.resources.brand-guideline": "Brand Guideline",
 		"nav.copyright": `&#169; ${new Date().getFullYear()} Hyper Layering Community`,
+		"nav.toc.label": "On This Page",
 		"page.home.title": "Hyper Layering",
 		"page.home.tagline": "Client-centric, de-centralized web mapping",
 		"page.home.get-started-btn": "Get Started",
@@ -61,6 +62,7 @@ export const ui = {
 		"nav.github.message": "GitHubでこのプロジェクトを詳しく見る",
 		"nav.resources.brand-guideline":
 			"ハイパー・レイヤリング ブランドガイドライン",
+		"nav.toc.label": "目次",
 		"page.home.tagline": "クライアント中心の分散型ウェブマッピング",
 		"page.home.get-started-btn": "HLMapをはじめる",
 		"page.home.about-btn": "プロジェクトについて",
