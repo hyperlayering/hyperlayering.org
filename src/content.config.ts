@@ -22,18 +22,24 @@ const urlOrPath = z.string().refine(
 
 const tags = defineCollection({
 	loader: file("src/content/tags.json"),
-	schema: z.object({
-		lang: z.array(z.string()),
-		label: z.string(),
-		id: z.uuid(),
-		description: z.string(),
-	}).and(z.partialRecord(z.enum(locales), z.object({
-		label: z.string(),
-		id: z.uuid(),
-		description: z.string(),
-	}))),
+	schema: z
+		.object({
+			lang: z.array(z.string()),
+			label: z.string(),
+			id: z.uuid(),
+			description: z.string(),
+		})
+		.and(
+			z.partialRecord(
+				z.enum(locales),
+				z.object({
+					label: z.string(),
+					id: z.uuid(),
+					description: z.string(),
+				}),
+			),
+		),
 });
-
 
 const update = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/updates" }),

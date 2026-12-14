@@ -16,8 +16,8 @@ export async function getTag(tagId: string | undefined) {
  * @param tagIds An array of Tag UUIDs
  */
 export function getTags(tagIds?: string[]) {
-    return (tagIds ?? []).flatMap((tagId) => {
-        const tag = tags.find((tag) => tag.id === tagId);
-        return tag ? [tag] : [];
-    });
+	return (tagIds ?? []).flatMap((tagId) => {
+		const tag = tags.find((tag) => tag.id === tagId);
+		return tag ? [tag] : [];
+	});
 }
