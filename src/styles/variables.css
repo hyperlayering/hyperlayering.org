@@ -28,7 +28,6 @@
 	--neutral-850: oklch(0.2 0 0);
 	--neutral-900: oklch(0.15 0 0);
 
-
 	--space-50: oklch(0.98 0.0165 255.31);
 	--space-100: oklch(0.95 0.0165 255.31);
 	--space-150: oklch(0.9 0.0165 255.31);
@@ -52,9 +51,9 @@
 	--green-300: oklch(0.75 0.1864 151.37);
 	--green-350: oklch(0.6988 0.1864 151.37);
 	--green-400: oklch(0.65 0.1864 151.37);
-	--green-450: oklch(0.60 0.1864 151.37);
+	--green-450: oklch(0.6 0.1864 151.37);
 	--green-500: oklch(0.55 0.1864 151.37);
-	--green-550: oklch(0.50 0.1864 151.37);
+	--green-550: oklch(0.5 0.1864 151.37);
 
 	--blue: oklch(0.6988 0.1864 252.372);
 	--purple: oklch(0.6988 0.1864 325.529);
@@ -76,11 +75,18 @@
 	--bg-primary: light-dark(var(--neutral-50), var(--space-850));
 	--bg-secondary: light-dark(var(--neutral-150), var(--space-750));
 	--bg-tertiary: light-dark(var(--neutral-250), var(--space-650));
+	--bg-inverse: light-dark(var(--neutral-850), var(--space-50));
+	/* Active background variants */
+	--bg-primary--active: light-dark(var(--neutral-100), var(--space-900));
+	--bg-secondary--active: light-dark(var(--neutral-200), var(--space-800));
+	--bg-tertiary--active: light-dark(var(--neutral-300), var(--space-700));
+	--bg-inverse--active: light-dark(var(--neutral-800), var(--space-100));
 
 	--border-active: light-dark(var(--space-850), var(--neutral-50));
 	--border-primary: light-dark(var(--neutral-100), var(--space-800));
 	--border-secondary: light-dark(var(--neutral-200), var(--space-700));
 	--border-tertiary: light-dark(var(--neutral-300), var(--space-600));
+	--border-inverse: light-dark(var(--space-800), var(--neutral-100));
 	--border-contrast: light-dark(var(--space-700), var(--neutral-200));
 
 	/* ==== Spacing ==== */
@@ -100,7 +106,7 @@
 	/* ==== Borders ==== */
 
 	--border-thin: 1px;
-	--border-base: 2px;
+	--border-base: 1px;
 
 	/* ==== Typography ==== */
 	--font-xs: clamp(0.7rem, 0.6rem + 0.25vw, 0.625rem);

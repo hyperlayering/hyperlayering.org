@@ -130,7 +130,7 @@
 	hr {
 		margin-top: var(--space-xxs);
 		margin-bottom: var(--space-xxs);
-		border: solid 0.5px var(--border-secondary);
+		border: solid 0.5px var(--border-primary);
 	}
 
 	ul[role="list"],
@@ -438,6 +438,10 @@ small,
 
 .card {
 	--_card-color: var(--card-color, var(--bg-secondary));
+	--_card-color--active: var(
+		var(--card-color--active),
+		var(--bg-secondary--active)
+	);
 	--_border-color: var(--border-color, var(--border-secondary));
 	--_card-spacing: var(--card-spacing, var(--space-sm));
 	height: auto;
@@ -485,7 +489,7 @@ small,
 
 		&:hover,
 		&:focus-within {
-			background-color: oklch(from var(--_card-color) l c h / 0.5);
+			background-color: var(--_card-color--active);
 			border-color: var(--border-active);
 		}
 
@@ -582,10 +586,12 @@ small,
 .tag {
 	padding: var(--space-xxs) var(--space-xs);
 	font-size: var(--font-xs);
+	text-box: trim-both cap alphabetic;
 	background-color: var(--bg-tertiary);
-	border: var(--border-base);
+	border: var(--border-base) solid var(--border-tertiary);
 	border-radius: var(--round-xs);
 	[data-state="large"] {
+		padding: var(--space-xs);
 	}
 }
 
