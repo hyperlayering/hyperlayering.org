@@ -1,0 +1,24 @@
+[
+	{
+		"lang": ["en", "ja"],
+		"label": "Development",
+		"id": "26a73085-7c0e-418c-bda0-14d48057212c",
+		"description": "Updates on the development of HLA and HLMap",
+		"ja": {
+			"label": "プレゼンテーション",
+			"id": "26a73085-7c0e-418c-bda0-14d48057212c",
+			"description": "HLAおよびHLMapの開発に関する最新情報"
+		}
+	},
+	{
+		"lang": ["en", "ja"],
+		"label": "Presentations",
+		"id": "17e18fc5-a814-438d-88b3-72c0a1087bba",
+		"description": "",
+		"ja": {
+			"label": "プレゼンテーション",
+			"id": "17e18fc5-a814-438d-88b3-72c0a1087bba",
+			"description": ""
+		}
+	}
+]

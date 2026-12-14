@@ -2,6 +2,8 @@
 title: MapそのものがWebになったら？ — SotM Asia 2026でHyper-Layeringを紹介
 author: satoru-takagi
 date: 2026-11-24
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
 description: SotM Asia 2026のキーノートでHyper-Layeringを紹介。OpenStreetMapの先にある、Web全体を地図の材料として活用する可能性について考えます。
 # Use Table of Contents for long posts only.
 showToc: false

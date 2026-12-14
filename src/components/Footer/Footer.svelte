@@ -50,12 +50,14 @@ let t = $derived(useTranslations(lang));
 
 <style>
   .site-footer {
-    background-color: var(--bg-secondary);
+    background-color: var(--bg-primary);
+    border: var(--border-base) solid var(--border-primary);
     padding: var(--space-md);
     border-radius: var(--round-md);
 
     .copyright {
       margin: 0;
+      margin-top: var(--space-md);
       color: var(--text-tertiary);
     }
   }

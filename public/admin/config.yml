@@ -59,6 +59,17 @@ collections:
         widget: datetime
         type: date
         i18n: duplicate
+      - name: tagIds
+        label: Tags
+        widget: relation
+        required: false
+        collection: tags
+        multiple: true
+        value_field: "{{id}}"
+        display_fields: [label]
+        search_fields: [label, description]
+        dropdown_threshold: 1
+        i18n: duplicate
       - name: description
         label: Description
         widget: text
@@ -88,6 +99,14 @@ collections:
           - bulleted-list
           - numbered-list
           - quote
+    table_columns:
+      - title
+      - date
+      - author
+    sortable_fields: 
+      - title
+      - { field: date, label: Date, default_sort: desc }
+      - author
   - name: authors
     label: Authors
     label_singular: Author
@@ -111,6 +130,31 @@ collections:
         i18n: duplicate
       - name: bio
         label: Bio
+        widget: text
+        maxlength: 250
+        required: false
+        i18n: true
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    icon: label
+    duplicate: false
+    file: src/content/tags.json
+    identifier_field: label
+    format: json
+    i18n: 
+      structure: single_file_default_root
+    fields:
+      - name: label
+        label: Label
+        widget: string
+        i18n: true
+      - name: id
+        label: Tag UUID
+        widget: uuid
+        i18n: duplicate
+      - name: description
+        label: Description
         widget: text
         maxlength: 250
         required: false

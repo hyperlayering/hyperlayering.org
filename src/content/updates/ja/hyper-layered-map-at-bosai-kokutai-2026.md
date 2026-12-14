@@ -2,6 +2,8 @@
 title: 分散した防災情報をつなぐ — ぼうさいこくたい2026レポート
 author: kentaro-taninaka
 date: 2026-11-27
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
 description: ぼうさいこくたい2026に参加し、HLMapの防災分野における活用事例の紹介と、今後の可能性についての議論を行った。
 # Use Table of Contents for long posts only.
 showToc: false

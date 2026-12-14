@@ -1,7 +1,8 @@
 import { getCollection } from "astro:content";
+import { defaultLang } from "@i18n/ui";
 import { parseValidLang } from "@i18n/utils";
 
-export async function getAuthor(authorSlug: string, lang: string) {
+export async function getAuthor(authorSlug: string, lang = defaultLang) {
 	const validatedLang = parseValidLang(lang);
 	const authors = await getCollection("authors");
 	const selectedAuthor = authors.filter((author) => {

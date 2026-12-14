@@ -2,7 +2,8 @@
 import { defineCollection } from "astro:content";
 import { docsLoader } from "@astrojs/starlight/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
-import { glob } from "astro/loaders";
+import { locales } from "@i18n/ui";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const urlOrPath = z.string().refine(
@@ -19,12 +20,34 @@ const urlOrPath = z.string().refine(
 	{ message: 'Must be an http(s) URL or a local path starting with "/"' },
 );
 
+const tags = defineCollection({
+	loader: file("src/content/tags.json"),
+	schema: z
+		.object({
+			lang: z.array(z.string()),
+			label: z.string(),
+			id: z.uuid(),
+			description: z.string(),
+		})
+		.and(
+			z.partialRecord(
+				z.enum(locales),
+				z.object({
+					label: z.string(),
+					id: z.uuid(),
+					description: z.string(),
+				}),
+			),
+		),
+});
+
 const update = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/updates" }),
 	schema: z.object({
 		title: z.string(),
 		author: z.string(),
 		date: z.coerce.date(),
+		tagIds: z.array(z.string()).optional(),
 		description: z.string(),
 		showToc: z.boolean().optional().default(false),
 		updatedDate: z.coerce.date().optional(),
@@ -132,6 +155,7 @@ export const collections = {
 	guideline,
 	docs,
 	authors,
+	tags,
 	home,
 	about,
 	layerCollections,
