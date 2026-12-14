@@ -520,7 +520,7 @@ small,
 .button {
 	--button-color: var(--bg-inverse);
 	--text-color: var(--text-inverse);
-	--hover-color: oklch(from var(--button-color) l c h / 0.8);
+	--hover-color: var(--bg-inverse--active);
 	--border-color: var(--border-inverse);
 	--border-hover-color: var(--border-active);
 	min-width: fit-content;
