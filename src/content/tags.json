@@ -1,37 +1,29 @@
 [
 	{
-		"en": {
-			"label": "Presentations",
-			"id": "d699d581-c319-4dee-acf8-9ff3c8e676c5",
-			"description": ""
-		},
+		"lang": [
+			"en",
+			"ja"
+		],
+		"label": "Development",
+		"id": "26a73085-7c0e-418c-bda0-14d48057212c",
+		"description": "Updates on the development of HLA and HLMap",
 		"ja": {
 			"label": "プレゼンテーション",
-			"id": "d699d581-c319-4dee-acf8-9ff3c8e676c5",
-			"description": ""
+			"id": "26a73085-7c0e-418c-bda0-14d48057212c",
+			"description": "HLAおよびHLMapの開発に関する最新情報"
 		}
 	},
 	{
-		"en": {
-			"label": "Development",
-			"id": "2e33d100-d938-4037-b235-683adb3e9790",
-			"description": "Updates on the development of HLA or HLMap."
-		},
+		"lang": [
+			"en",
+			"ja"
+		],
+		"label": "Presentations",
+		"id": "17e18fc5-a814-438d-88b3-72c0a1087bba",
+		"description": "",
 		"ja": {
-			"label": "開発",
-			"id": "2e33d100-d938-4037-b235-683adb3e9790",
-			"description": "HLA または HLMap の開発に関する最新情報。"
-		}
-	},
-	{
-		"en": {
-			"label": "Layer Collections",
-			"id": "a671a34b-10e9-40d4-a9d2-fae1bd7ad9e8",
-			"description": ""
-		},
-		"ja": {
-			"label": "レイヤーコレクション",
-			"id": "a671a34b-10e9-40d4-a9d2-fae1bd7ad9e8",
+			"label": "プレゼンテーション",
+			"id": "17e18fc5-a814-438d-88b3-72c0a1087bba",
 			"description": ""
 		}
 	}

@@ -59,23 +59,22 @@ collections:
         widget: datetime
         type: date
         i18n: duplicate
+      - name: tagIds
+        label: Tags
+        widget: relation
+        required: false
+        collection: tags
+        multiple: true
+        value_field: "{{id}}"
+        display_fields: [label]
+        search_fields: [label, description]
+        dropdown_threshold: 1
+        i18n: duplicate
       - name: description
         label: Description
         widget: text
         i18n: true
         maxlength: 250
-      - name: tags
-        label: Tags
-        widget: list
-        field:
-          name: tagId
-          label: Tag
-          widget: relation
-          collection: tags
-          value_field: "{{id}}"
-          display_fields: [label]
-          search_fields: [label, description]
-          dropdown_threshold: 1
       - name: showToc
         label: Show Table of Contents
         comment: Use Table of Contents for long posts only.
@@ -143,7 +142,8 @@ collections:
     file: src/content/tags.json
     identifier_field: label
     format: json
-    i18n: true
+    i18n: 
+      structure: single_file_default_root
     fields:
       - name: label
         label: Label
