@@ -57,7 +57,6 @@ let t = $derived(useTranslations(lang));
 
     .copyright {
       margin: 0;
-      margin-top: var(--space-md);
       color: var(--text-tertiary);
     }
   }
