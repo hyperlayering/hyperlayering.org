@@ -2,7 +2,9 @@
 title: What if the Map itself became the Web? — Introducing Hyper Layering at SotM Asia 2026
 author: satoru-takagi
 date: 2026-11-24
-description: "Introducing Hyper Layering at the SotM Asia 2026 keynote, and exploring what comes after OpenStreetMap: using the entire Web as material for creating maps."
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
+description: 'Introducing Hyper Layering at the SotM Asia 2026 keynote, and exploring what comes after OpenStreetMap: using the entire Web as material for creating maps.'
 # Use Table of Contents for long posts only.
 showToc: false
 ---

@@ -2,6 +2,8 @@
 title: Connecting Distributed Disaster Information — A Report from BOSAI Kokutai 2026
 author: kentaro-taninaka
 date: 2026-11-27
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
 description: At BOSAI Kokutai 2026, we showcased HLMap applications and discussed its future potential in disaster risk reduction
 # Use Table of Contents for long posts only.
 showToc: false
