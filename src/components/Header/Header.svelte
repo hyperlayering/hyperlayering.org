@@ -48,7 +48,7 @@ const changeLocale = (locale: typeof lang) => {
       <a class="nav-item" href={getRelativeLocaleUrl(lang, link.href)}>{link.label}</a>
     {/each}
     <a translate="no" href={getRelativeLocaleUrl(lang, "/layer-collections")}>
-      <button class="launch-btn">
+      <button class="button" data-button-type="ghost">
         {t("nav.layerCollections")}
       </button>
     </a>

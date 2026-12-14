@@ -518,54 +518,52 @@ small,
 }
 
 .button {
-	--button-color: var(--bg-tertiary);
-	--text-color: var(--text-main);
+	--button-color: var(--bg-inverse);
+	--text-color: var(--text-inverse);
 	--hover-color: oklch(from var(--button-color) l c h / 0.8);
+	--border-color: var(--border-inverse);
 	--border-hover-color: var(--border-active);
 	min-width: fit-content;
 	padding: var(--space-xs) var(--space-sm);
+	font-size: inherit;
 	font-weight: bold;
 
 	/* Base button styling */
 	text-box: trim-both cap alphabetic;
+	color: var(--text-color);
 	cursor: pointer;
 
 	background-color: var(--button-color);
-	border: var(--border-base) solid var(--border-contrast);
+	border: var(--border-base) solid var(--border-color);
 	border-radius: var(--round-lg);
-	box-shadow: none;
 	transition: all var(--timing-fastest) ease-in;
 	transition-behavior: allow-discrete;
 
 	&:hover {
 		background-color: var(--hover-color);
 		border-color: var(--border-hover-color);
-		box-shadow: 0 0 10px oklch(from var(--text-tertiary) l c h / 0.5);
 	}
 
 	&.button--large,
-	&[data-button-size*="large" i] {
-		padding: var(--space-sm) var(--space-sm);
+	&[data-button-size="large" i] {
 		font-size: var(--font-base);
 	}
 
-	&.accent,
-	&[data-state*="button--accent"] {
-		--button-color: var(--accent);
-		--text-color: var(--accent-text);
+	&.button--accent,
+	&[data-button-type="accent" i] {
+		--button-color: var(--bg-brand);
+		--text-color: var(--text-brand--on-bg);
+		--hover-color: var(--bg-brand--active);
+		--border-color: var(--border-brand);
 	}
 
 	&.ghost,
-	&[data-state*="button--ghost"] {
+	&[data-button-type="ghost" i] {
 		--button-color: transparent;
 		--text-color: inherit;
-		outline-color: var(--border-ghost);
-
-		&:hover,
-		&:focus-within {
-			color: var(--accent-text);
-			background-color: var(--accent);
-			box-shadow: 0 0 10px oklch(from var(--text-tertiary) l c h / 0.5);
+		--hover-color: var(--bg-brand--active);
+		&:hover {
+			--text-color: var(--text-brand--on-bg);
 		}
 	}
 }
