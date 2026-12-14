@@ -75,6 +75,7 @@
 		var(--green)
 	);
 	--text-brand--on-bg: var(--space-850);
+	--text-inverse: light-dark(var(--neutral-50), var(--neutral-850));
 	--bg-primary: light-dark(var(--neutral-50), var(--space-850));
 	--bg-secondary: light-dark(var(--neutral-150), var(--space-750));
 	--bg-tertiary: light-dark(var(--neutral-250), var(--space-650));
