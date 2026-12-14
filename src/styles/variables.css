@@ -74,16 +74,18 @@
 		oklch(from var(--green) calc(l - 0.2) c h),
 		var(--green)
 	);
-	--accent-pair-text: var(--space-850);
+	--text-brand--on-bg: var(--space-850);
 	--bg-primary: light-dark(var(--neutral-50), var(--space-850));
 	--bg-secondary: light-dark(var(--neutral-150), var(--space-750));
 	--bg-tertiary: light-dark(var(--neutral-250), var(--space-650));
 	--bg-inverse: light-dark(var(--neutral-850), var(--space-50));
+	--bg-brand: var(--green-350);
 	/* Active background variants */
 	--bg-primary--active: light-dark(var(--neutral-100), var(--space-900));
 	--bg-secondary--active: light-dark(var(--neutral-200), var(--space-800));
 	--bg-tertiary--active: light-dark(var(--neutral-300), var(--space-700));
 	--bg-inverse--active: light-dark(var(--neutral-800), var(--space-100));
+	--bg-brand--active: light-dark(var(--green-450), var(--green-250));
 
 	--border-active: light-dark(var(--space-850), var(--neutral-50));
 	--border-primary: light-dark(var(--neutral-100), var(--space-800));
@@ -91,19 +93,20 @@
 	--border-tertiary: light-dark(var(--neutral-300), var(--space-600));
 	--border-inverse: light-dark(var(--space-800), var(--neutral-100));
 	--border-contrast: light-dark(var(--space-700), var(--neutral-200));
+	--border-brand: light-dark(var(--green-400), var(--green-300));
 
 	/* ==== Spacing ==== */
-	--space-xxs: 0.25rem;
-	--space-xs: 0.5rem;
-	--space-sm: 1rem;
-	--space-md: 2rem;
-	--space-lg: 4rem;
-	--space-xl: 10rem;
+	--space-xxs: 0.25em;
+	--space-xs: 0.5em;
+	--space-sm: 1em;
+	--space-md: 2em;
+	--space-lg: 4em;
+	--space-xl: 10em;
 
-	--round-xs: 0.25rem;
-	--round-sm: 0.5rem;
-	--round-md: 1rem;
-	--round-lg: 2rem;
+	--round-xs: 0.25em;
+	--round-sm: 0.5em;
+	--round-md: 1em;
+	--round-lg: 2em;
 	--round-full: 100%;
 
 	/* ==== Borders ==== */
