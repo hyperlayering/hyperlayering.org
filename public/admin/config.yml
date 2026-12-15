@@ -235,13 +235,52 @@ collections:
         i18n: duplicate
       - name: videos
         label: Presentation Videos
+        comment: Use "Internal Video" to upload a video file from your own device. \n Use "External Video" to link to a video on a 3rd party platform (eg. YouTube, Vimeo)
         widget: list
         i18n: duplicate
-        fields:
-          - name: videoFile
-            label: Video File
-            widget: string
-            i18n: true
+        types: 
+          - name: internal_video
+            label: Internal Video
+            widget: object
+            summary: '{{label}}'
+            fields: 
+              - name: label
+                label: Video Label
+                widget: string
+                i18n: true
+              - name: video_file
+                label: Video File
+                widget: file
+                media_libraries:
+                  default: false
+                pattern:
+                  - '/\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpe?g|ogv|3gp)$/i'
+                  - 'Must be a video file (MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPEG, OGV or 3GP).'
+              - name: subtitles
+                label: Subtitles
+                widget: file
+                required: false
+                i18n: true
+                media_libraries:
+                  default: false
+                pattern:
+                  - '/\.vtt$/i'
+                  - 'Must be a WebVTT subtitle file (.vtt).'
+          - name: external_video
+            label: External Video
+            widget: object
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Video Label, widget: string, i18n: true }
+              - name: url
+                label: Video URL
+                widget: string
+                hint: YouTube or Vimeo link
+                pattern:
+                  - '^https:\/\/(www\.)?(youtube\.com\/watch\?v=[\w-]{11}|youtu\.be\/[\w-]{11}|vimeo\.com\/\d+)'
+                  - 'Must be a YouTube or Vimeo URL.'
+      - name: slides
+        list: 
   - divider: true
   - name: pages
     label: Pages
