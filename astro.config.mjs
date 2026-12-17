@@ -30,6 +30,11 @@ const adminDevEnvOverride = () => ({
 export default defineConfig({
 	site: "https://hyperlayering.org/",
 
+	image: {
+		remotePatterns: [{ protocol: "https" }],
+		domains: ["media.hyperlayering.org"],
+	},
+
 	vite: {
 		build: {
 			// Switched to ESBuild for CSS minifying
