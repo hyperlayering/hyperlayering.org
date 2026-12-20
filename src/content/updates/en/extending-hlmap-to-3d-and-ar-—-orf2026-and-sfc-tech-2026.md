@@ -2,7 +2,8 @@
 title: Extending HLMap to 3D and AR — ORF2026 and SFC Tech 2026
 author: kentaro-taninaka
 date: 2026-12-18
-tagIds: []
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
 description: We presented HLMap’s 3D and AR applications for local information sharing at ORF2026 and SFC Tech 2026.
 # Use Table of Contents for long posts only.
 showToc: false

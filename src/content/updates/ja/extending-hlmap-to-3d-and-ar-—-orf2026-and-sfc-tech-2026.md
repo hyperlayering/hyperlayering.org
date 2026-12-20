@@ -2,7 +2,8 @@
 title: HLMapの3D・ARへの展開 — ORF2026・SFC Tech 2026
 author: kentaro-taninaka
 date: 2026-12-18
-tagIds: []
+tagIds:
+  - 17e18fc5-a814-438d-88b3-72c0a1087bba
 description: ORF2026・SFC Tech 2026にて、HLMapの3D・ARへの展開やAR投稿を活用した地域情報共有基盤を紹介し、自治体関係者との意見交換を行いました。
 # Use Table of Contents for long posts only.
 showToc: false
