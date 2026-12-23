@@ -1,0 +1,32 @@
+{
+	"title": "Bosai Kokutai 2026",
+	"thumbnail": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/bosai-kokutai-2026-thumbnail.png",
+	"date": "2026-10-18",
+	"description": "The session ([Session-54](https://bosai-kokutai.jp/2026/s-54/)) conducted by the HL Community at [Disaster Prevention National Conference 2026](https://bosai-kokutai.jp/2026/). The exhibition [is archived here](\\(https://bosai-kokutai-tottori.jp/#:~:text=23%20%EF%BC%88%E4%B8%80%E7%A4%BE%EF%BC%89WebDINO,%E3%81%A7%E3%81%8D%E3%82%8B%E5%B1%95%E7%A4%BA%E3%81%A7%E3%81%99%E3%80%82\\)).",
+	"videos": [
+		{
+			"type": "external_video",
+			"label": "Connecting Dispersed Disaster Prevention Information to Ensure Uninterrupted Infrastructure! — “HLMap (Hyper Layered Map / formerly SVGMap)” Bridging Peacetime and Disaster Situations",
+			"url": "https://www.youtube.com/watch?v=k2mmZwK5fRw"
+		}
+	],
+	"slides": [
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_1takita_2takagi.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_3nogami.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_4furuhashi.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_5shandy.pdf"
+		}
+	],
+	"transcripts": []
+}

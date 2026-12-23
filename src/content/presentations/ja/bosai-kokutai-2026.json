@@ -1,0 +1,32 @@
+{
+	"title": "ぼうさいこくたい2026",
+	"thumbnail": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/bosai-kokutai-2026-thumbnail.png",
+	"date": "2026-10-18",
+	"description": "&#13;[ぼうさいこくたい2026](https://bosai-kokutai.jp/2026/)でHLコミュニティが実施したセッション([Session-54](https://bosai-kokutai.jp/2026/s-54/))及び、[展示](https://bosai-kokutai-tottori.jp/#:~:text=23%20%EF%BC%88%E4%B8%80%E7%A4%BE%EF%BC%89WebDINO,%E3%81%A7%E3%81%8D%E3%82%8B%E5%B1%95%E7%A4%BA%E3%81%A7%E3%81%99%E3%80%82)に関する資料のアーカイブです。&#13;\n\n## セッション54スライド資料&#13;\n\n* [モデレータ : 瀧田 佐登子氏(一般社団法人WebDINO Japan 代表理事)](ぼうさいこくたいS-54_HLA_1takita_2takagi.pdf)&#13;\n* [登壇者１：高木 悟氏(KDDI株式会社コア技術統括本部シニアエキスパート)](ぼうさいこくたいS-54_HLA_1takita_2takagi.pdf#page=4)&#13;\n* [登壇者２：野上 保之氏(岡山県高度情報化推進協議会会長/ 岡山大学学術研究院環境生命自然科学研究学域教授/ DX・情報セキュリティ担当副理事)](ぼうさいこくたいS-54_HLA_3nogami.pdf)&#13;\n* [登壇者３：古橋 大地氏(青山学院大学教授/ OpenStreetMap Japan) ](ぼうさいこくたいS-54_HLA_4furuhashi.pdf)&#13;\n* [登壇者４：谷中健大朗氏(慶應義塾大学大学院政策・メディア研究科助教(有期・研究奨励))](ぼうさいこくたいS-54_HLA_5shandy.pdf)&#13;\n\n## セッション54動画&#13;\n\n* [セッション動画:Youtube](https://www.youtube.com/watch?v=k2mmZwK5fRw)&#13;",
+	"videos": [
+		{
+			"type": "external_video",
+			"label": "分散した防災情報をつなぎ、止まらないインフラを！ ～平時と災害時をつなぐ「HLMap (Hyper Layered Map / 旧称 SVGMap)」",
+			"url": "https://www.youtube.com/watch?v=k2mmZwK5fRw"
+		}
+	],
+	"slides": [
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_1takita_2takagi.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_3nogami.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_4furuhashi.pdf"
+		},
+		{
+			"label": "",
+			"file": "https://media.hyperlayering.org/presentations/bosai-kokutai-2026/slides/bosaikokutai2026_%E3%81%BC%E3%81%86%E3%81%95%E3%81%84%E3%81%93%E3%81%8F%E3%81%9F%E3%81%84s-54_hla_5shandy.pdf"
+		}
+	],
+	"transcripts": []
+}

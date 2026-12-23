@@ -1,0 +1,21 @@
+{
+	"title": "W3C Breakouts Day 2026",
+	"thumbnail": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/w3c-breakouts-day-2026-thumbnail.png",
+	"date": "2026-03-26",
+	"description": "",
+	"videos": [
+		{
+			"type": "internal_video",
+			"label": "From Hyper-Layering to Practical SVGMap: AppLayers & Community Updates (Presentation #1)",
+			"video_file": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/videos/presen1.mp4",
+			"subtitles": ""
+		}
+	],
+	"slides": [
+		{
+			"label": "WebDINO Canada Team Updates",
+			"file": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/slides/w3c-hla_svgmaps-presentation-canada-team.pdf"
+		}
+	],
+	"transcripts": []
+}

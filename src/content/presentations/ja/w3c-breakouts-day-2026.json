@@ -1,0 +1,21 @@
+{
+	"title": "W3C ブレイクアウト・デー 2026",
+	"thumbnail": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/w3c-breakouts-day-2026-thumbnail.png",
+	"date": "2026-03-26",
+	"description": "",
+	"videos": [
+		{
+			"type": "internal_video",
+			"label": "「ハイパーレイヤリング」から実用的なSVGMapへ：AppLayersとコミュニティの最新情報（プレゼンテーション #1）",
+			"video_file": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/videos/presen1.mp4",
+			"subtitles": ""
+		}
+	],
+	"slides": [
+		{
+			"label": "WebDINOカナダチームの最新情報",
+			"file": "https://media.hyperlayering.org/presentations/w3c-breakouts-day-2026/slides/w3c-hla_svgmaps-presentation-canada-team.pdf"
+		}
+	],
+	"transcripts": []
+}
