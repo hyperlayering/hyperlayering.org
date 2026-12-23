@@ -33,6 +33,7 @@ export default defineConfig({
 	image: {
 		remotePatterns: [{ protocol: "https" }],
 		domains: ["media.hyperlayering.org"],
+		responsiveStyles: true,
 	},
 
 	vite: {
