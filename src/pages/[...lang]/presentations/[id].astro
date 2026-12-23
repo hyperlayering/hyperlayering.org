@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang } from "@i18n/ui";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ContentLayout from "@layouts/ContentLayout.astro";
+import { getEmbedUrl } from "@utils/presentations";
+export async function getStaticPaths() {
+  const presentations = await getCollection("presentation");
+  const parsedPresentations = presentations.map((presentation) => {
+    const [presentationLang, presentationId] = presentation.id.split("/");
+    return {
+      params: {
+        lang: presentationLang !== defaultLang ? presentationLang : undefined,
+        id: presentationId,
+      },
+      props: { presentation, presentationId: presentationId },
+    };
+  });
+  return parsedPresentations;
+}
+
+const { presentation, presentationId } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const slideViewerUrl = "docs.google.com/viewer";
+const { Content } = await render(presentation);
+---
+
+<BaseLayout
+  pageTitle={`${presentation.data.title} - ${t("page.presentations.title")}`}
+>
+  <ContentLayout title={presentation.data.title}>
+    <Fragment slot="route">
+      <small class="route row">
+        <a href={getRelativeLocaleUrl(lang, "/presentations")}>presentations</a>
+        <span>/</span>
+        <span class="text-truncate-single">{presentationId}</span>
+      </small>
+    </Fragment>
+    <Fragment slot="details">
+      <span>
+        {presentation.data.date.toLocaleString(lang, { dateStyle: "long" })}
+      </span>
+    </Fragment>
+    <Fragment slot="content">
+      <Content />
+      <h2>Videos</h2>
+      {presentation.data.videos?.map(async (video) => {
+        if (video.type === "external_video") {
+          const videoEmbed = await getEmbedUrl(video.url);
+          return (
+            <iframe
+              title={video.label}
+              src={videoEmbed?.src}
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+              allowfullscreen
+              allow="fullscreen; picture-in-picture; encrypted-media"
+              width="100%"
+              style={`aspect-ratio: ${videoEmbed?.width} / ${videoEmbed?.height};`}
+            />
+          );
+        }
+
+        return (
+          <>
+            <h3>{video.label}</h3>
+            <video controls width="100%" height="640">
+              <source src={video.video_file} />
+            </video>
+          </>
+        );
+      })}
+      
+      
+
+      <h2>Slides</h2>
+      {presentation.data.slides?.map((slide) => {
+        if (slide.file.endsWith(".pdf")) {
+          return (
+            <>
+              {slide.label.trim().length !== 0 && <h3>{slide.label}</h3>}
+              <object data={slide.file} width="100%" height="640"></object>
+            </>
+          );
+        }
+
+        return (
+          <iframe
+            width="100%"
+            height="640"
+            src={`https://docs.google.com/viewer?url=${slide.file}&embedded=true`}
+          />
+        );
+      })}
+    </Fragment>
+  </ContentLayout>
+</BaseLayout>
