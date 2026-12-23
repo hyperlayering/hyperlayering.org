@@ -64,6 +64,42 @@ const guideline = defineCollection({
 	}),
 });
 
+const presentation = defineCollection({
+	loader: glob({ pattern: "**/*.json", base: "./src/content/presentations" }),
+	schema: z.object({
+		title: z.string(),
+		thumbnail: z.url().optional().or(z.literal("")),
+		date: z.coerce.date(),
+		description: z.string().optional(),
+		videos: z.array(
+			z.discriminatedUnion("type", [
+				z.object({
+					type: z.literal("internal_video"),
+					label: z.string(),
+					video_file: z.url(),
+					subtitles: z.url().optional().or(z.literal("")),
+				}),
+				z.object({
+					type: z.literal("external_video"),
+					label: z.string(),
+					url: z.url(),
+				}),
+			]),).optional(),
+		slides: z.array(
+			z.object({
+				label: z.string().optional(),
+				file: z.url(),
+			}),
+		).optional(),
+		transcripts: z.array(
+			z.object({
+				label: z.string().optional(),
+				body: z.string(),
+			}),
+		).optional(),
+	}),
+});
+
 const authors = defineCollection({
 	loader: glob({ pattern: "**/*.json", base: "./src/content/authors" }),
 	schema: z.object({
@@ -153,6 +189,7 @@ const footer = defineCollection({
 export const collections = {
 	update,
 	guideline,
+	presentation,
 	docs,
 	authors,
 	tags,
