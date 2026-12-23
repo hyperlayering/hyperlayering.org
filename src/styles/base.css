@@ -114,11 +114,9 @@
 		font-size: var(--font-3xl);
 		font-weight: 700;
 		line-height: 1.1;
-		letter-spacing: -0.03em;
 	}
 
 	h2 {
-		margin-bottom: 0.75rem;
 		font-size: var(--font-2xl);
 		font-weight: 700;
 		line-height: 1.2;
@@ -326,11 +324,19 @@ small,
 /* === LAYOUTS === */
 
 .flow {
-	--_flow-space: var(--flow-space, 1.25em);
+	--_flow-space: var(--flow-space, 1rlh);
 
-	& > * + *:not(:first-child),
-	& [data-rich-text-preview] > * + *:not(:first-child) {
-		margin-top: var(--_flow-space);
+	> * + *,
+	[data-rich-text-preview] > * + * {
+		margin-block-start: var(--_flow-space);
+	}
+
+	* + h2,
+	* + h3,
+	* + h4,
+	* + h5,
+	* + h6 {
+		margin-block-start: 2rlh;
 	}
 
 	&.flow--dense {
@@ -425,6 +431,10 @@ small,
 .layout {
 	margin: var(--space-md) auto;
 	margin-inline: max(var(--space-md), 50% - calc(var(--paragraph-width) / 2));
+
+	&[data-layout-vertical-margin="none"] {
+		margin-block: 0;
+	}
 }
 
 /* TODO: refactor */
@@ -456,6 +466,7 @@ small,
 	border-radius: var(--round-sm);
 
 	.title {
+		margin-bottom: 0;
 		font-size: var(--font-lg);
 		font-weight: 700;
 		color: var(--text-main);
@@ -473,10 +484,19 @@ small,
 		color: var(--text-tertiary);
 	}
 
-	.image {
-		min-width: 100%;
-		border: solid var(--border-base) oklch(from var(--_card-color) l c h);
+	.image-wrapper {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 400 / 225;
+		overflow: hidden;
+		border: solid var(--border-base) var(--_border-color);
 		border-radius: var(--round-sm);
+
+		.image {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
 	}
 
 	a > & {
@@ -484,6 +504,7 @@ small,
 	}
 
 	&[clickable="true"],
+	&[data-card-clickable*="true" i],
 	&[data-state*="card--clickable"] {
 		position: relative;
 		cursor: pointer;
