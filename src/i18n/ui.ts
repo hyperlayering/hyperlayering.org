@@ -46,6 +46,7 @@ export const ui = {
 		"page.home.demos.title": "See Hyper Layering in action",
 		"page.updates.title": "Updates",
 		"page.demos.title": "Demos",
+		"page.presentations.title": "Presentations",
 		"page.guidelines.last-updated": "Last Updated:",
 		"page.404.title": "404",
 		"page.404.subtitle": "This page could not found",
