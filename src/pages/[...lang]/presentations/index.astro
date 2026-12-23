@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { defaultLang, languages } from "@i18n/ui";
+import { getLangFromUrl, useTranslations } from "@i18n/utils";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const presentations = await Promise.all(
+	(
+		await getCollection("presentation", ({ id }) => {
+			const [presentationLang, presentationId] = id.split("/");
+			if (presentationLang === lang) return presentationId;
+		})
+	).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+);
+
+export async function getStaticPaths() {
+	const locales = Object.keys(languages);
+	return locales.map((locale) => ({
+		params: { lang: locale !== defaultLang ? locale : undefined },
+	}));
+}
+---
+
+<BaseLayout pageTitle={t("page.presentations.title")}>
+	<main>
+		<section class="header-section">
+			<h1>{t("page.presentations.title")}</h1>
+		</section>
+		<div class="auto-grid layout" data-layout-vertical-margin="none">
+			{presentations.map((presentation) => {
+				const [, presentationId] = presentation.id.split("/");
+				return (
+					<a
+						class="link-unstyled"
+						href={getRelativeLocaleUrl(
+							lang,
+							`/presentations/${presentationId}`,
+						)}
+					>
+						<article class="card stack" data-card-clickable="true">
+							<div class="image-wrapper">
+								{presentation.data.thumbnail && (
+									<Image
+										class="image"
+										src={presentation.data.thumbnail}
+										alt=""
+										width={400}
+										height={225}
+										layout="constrained"
+									/>
+								)}
+							</div>
+							<h2 class="title">{presentation.data.title}</h2>
+							<span class="details">
+								{presentation.data.date.toLocaleString(lang, {
+									dateStyle: "long",
+								})}
+							</span>
+						</article>
+					</a>
+				);
+			})}
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.header-section {
+		align-content: center;
+		padding: var(--space-md);
+	}
+</style>
