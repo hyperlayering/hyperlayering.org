@@ -553,6 +553,12 @@ small,
 		font-size: var(--font-base);
 	}
 
+	&.button--full-width,
+	&[data-button-size="full-width" i] {
+		width: 100%;
+		font-size: var(--font-base);	
+	}
+
 	&.button--accent,
 	&[data-button-type="accent" i] {
 		--button-color: var(--bg-brand);
@@ -606,8 +612,9 @@ small,
 }
 
 .float-menu {
+	--_float-menu-min-width: var(--float-menu-min-width, 140px);
 	gap: var(--space-md);
-	min-width: 140px;
+	min-width: var(--_float-menu-min-width);
 	padding-block: var(--space-xs);
 	font-size: var(--font-base);
 	background-color: var(--bg-secondary);
