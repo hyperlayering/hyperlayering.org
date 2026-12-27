@@ -12,6 +12,7 @@ import {
 	pathWithoutLocale,
 	useTranslations,
 } from "@i18n/utils";
+import { onMount } from "svelte";
 
 interface HeaderProps {
 	title?: string;
@@ -22,226 +23,237 @@ interface HeaderProps {
 let { title = "HLA", currentUrl, links }: HeaderProps = $props();
 let lang = $derived(getLangFromUrl(currentUrl));
 let t = $derived(useTranslations(lang));
-
 let menuOpen = $state(false);
+let isMobileLayout = $state(false);
+let mobileMenuToggleBtn = $state<HTMLElement>();
 const toggleMenu = () => {
 	menuOpen = !menuOpen;
 };
-
 const changeLocale = (locale: typeof lang) => {
 	chooseLocale(locale);
 };
+
+onMount(() => {
+	const updateMobileLayout = () => {
+		isMobileLayout = mobileMenuToggleBtn?.checkVisibility() ?? false;
+		if (!isMobileLayout) menuOpen = false;
+	};
+
+	updateMobileLayout();
+	window.addEventListener("resize", updateMobileLayout);
+
+	return () => {
+		window.removeEventListener("resize", updateMobileLayout);
+	};
+});
 </script>
 
-<header class="site-header">
+<header class="header row text-sm">
   <a
     aria-label={t("nav.home")}
-    class="brand font-wide row"
+    class="brand row link-unstyled font-wide text-xl font-bold"
     href={getRelativeLocaleUrl(lang, "/")}
     translate="no"
   >
     <Logo label={t("nav.home")}></Logo>
     <span class="typemark">{title}</span>
   </a>
-  <nav class="nav" class:nav-open={menuOpen}>
-    {#each links as link}
-      <a class="nav-item" href={getRelativeLocaleUrl(lang, link.href)}>{link.label}</a>
-    {/each}
-    <a translate="no" href={getRelativeLocaleUrl(lang, "/layer-collections")}>
-      <button class="button" data-button-type="ghost">
-        {t("nav.layerCollections")}
-      </button>
-    </a>
+  <section class="header-right-group row">
+    <nav
+      id="nav-menu"
+      class="nav row"
+      class:nav-open={menuOpen}
+      data-nav-mobile-open={menuOpen && isMobileLayout}
+    >
+      {#each links as link}
+        <a class="nav-item" href={getRelativeLocaleUrl(lang, link.href)}>
+          {link.label}
+        </a>
+      {/each}
+      <a translate="no" href={getRelativeLocaleUrl(lang, "/layer-collections")}>
+        <button class="button" data-button-type="ghost">
+          {t("nav.layerCollections")}
+        </button>
+      </a>
+      <a
+        href="https://github.com/svgmap"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("nav.github.message")}
+        title={t("nav.github.message")}
+        class="icon-wrapper"
+      >
+        <GitHub></GitHub>
+      </a>
+    </nav>
     <button
       aria-label={t("nav.lang-btn.label")}
       name={t("nav.lang-btn.label")}
       class="lang-button icon-wrapper"
-      popovertarget="lang-popover"><Languages /></button
+      popovertarget="lang-popover"
     >
-    <a
-      href="https://github.com/svgmap"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={t("nav.github.message")}
-      title={t("nav.github.message")}
-      class="icon-wrapper"
+      <Languages />
+    </button>
+    <button
+      aria-label={menuOpen
+        ? t("nav.mobile-toggle.label.close")
+        : t("nav.mobile-toggle.label.open")}
+      aria-controls="nav-menu"
+      aria-expanded={menuOpen}
+      class="icon-wrapper mobile-menu-toggle"
+      onclick={toggleMenu}
+      bind:this={mobileMenuToggleBtn}
     >
-      <GitHub></GitHub>
-    </a>
-  </nav>
-  <button
-    aria-label={menuOpen ? t("nav.mobile-toggle.label.close") : t("nav.mobile-toggle.label.open")}
-    aria-controls="nav-menu"
-    aria-expanded={menuOpen}
-    class="icon-wrapper mobile-menu-toggle"
-    onclick={toggleMenu}
-  >
-    {#if !menuOpen}
-      <Menu></Menu>
-    {:else}
-      <Close></Close>
-    {/if}
-  </button>
-  <div id="lang-popover" class="card" popover="auto">
-    <ul role="list">
+      {#if !menuOpen}
+        <Menu></Menu>
+      {:else}
+        <Close></Close>
+      {/if}
+    </button>
+  </section>
+
+  <section id="lang-popover" class="float-menu" popover="auto">
+    <span class="label">Language</span>
+    <ul role="list" class="options-wrapper">
       {#each Object.entries(languages) as [code, label]}
         <li>
-          <a onclick={changeLocale} href={getRelativeLocaleUrl(code, pathWithoutLocale(currentUrl))}
-            >{label}</a
+          <a
+            onclick={changeLocale}
+            href={getRelativeLocaleUrl(code, pathWithoutLocale(currentUrl))}
           >
+            {label}
+          </a>
         </li>
       {/each}
     </ul>
-  </div>
+  </section>
 </header>
 
 <style>
-  .site-header {
+  .header {
     anchor-name: --site-header;
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
-    height: var(--header-height);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    block-size: var(--header-height);
+    --gap: 0;
+    --row-justify: space-between;
     padding: var(--space-sm) var(--space-md);
-    background: var(--bg-primary);
-    font-size: var(--font-sm);
     color: var(--text-main);
-    transition: color var(--timing-normal) ease-out;
+    background: var(--bg-primary);
     border-block-end: var(--border-base) solid var(--border-primary);
+    transition: color var(--timing-normal) ease-out;
 
     .brand {
-      color: inherit;
-      text-decoration: none;
-      align-items: center;
-      font-size: var(--font-xl);
-      font-weight: 700;
-      transition: all var(--timing-fast);
-      @media screen and (max-width: 98ch) {
-        .typemark {
-          display: none;
-        }
-      }
+      transition: color var(--timing-fast);
+      gap: var(--space-xxs);
 
       &:hover {
         color: var(--accent);
       }
-    }
 
-    .mobile-menu-toggle {
-      display: none;
-      @media screen and (max-width: 98ch) {
-        display: block;
-        z-index: 2;
-      }
-    }
-  }
-
-  .nav {
-    display: flex;
-    gap: var(--space-sm);
-    align-items: center;
-
-    .nav-item {
-      color: var(--text-secondary);
-      text-decoration-color: transparent;
-      text-underline-offset: var(--space-sm);
-      transition:
-        color var(--timing-fast),
-        text-decoration-color var(--timing-fast),
-        text-underline-offset var(--timing-fast);
-      &:hover {
-        color: var(--text-primary);
-        text-decoration: underline solid var(--accent) var(--border-base);
-        text-underline-offset: var(--space-xxs);
+      .typemark {
+        @media (max-width: 98ch) {
+          display: none;
+        }
       }
     }
 
-    @media screen and (max-width: 96ch) {
-      --_mobile-nav-width: 80vw;
-      position-anchor: --site-header;
-      z-index: 1;
-      background-color: var(--overlay-secondary);
-      border-left: solid var(--border-base) var(--border-secondary);
-      backdrop-filter: blur(var(--overlay-blur));
-      padding: var(--space-md);
-      position: fixed;
-      inset: anchor(bottom) 0 0 auto;
-      height: auto;
-      width: var(--_mobile-nav-width);
-      flex-direction: column;
-      gap: var(--space-md);
-      align-items: end;
-      transition-property: opacity, display, transform;
-      transition-duration: var(--timing-fast);
-      transition-behavior: allow-discrete;
-      display: none;
-      opacity: 0;
+    .header-right-group {
+      --gap: var(--space-sm);
 
-      &.nav-open {
-        display: flex;
-        opacity: 1;
-        transform: translateX(0);
+      .nav {
+        --gap: var(--space-sm);
 
-        @starting-style {
+        .nav-item {
+          color: var(--text-secondary);
+          text-decoration-color: transparent;
+          text-underline-offset: var(--space-sm);
+          transition:
+            color var(--timing-fast),
+            text-decoration-color var(--timing-fast),
+            text-underline-offset var(--timing-fast);
+
+          &:hover {
+            color: var(--text-primary);
+            text-decoration: underline solid var(--accent) var(--border-base);
+            text-underline-offset: var(--space-xxs);
+          }
+        }
+
+        @media (max-width: 98ch) {
+          position: fixed;
+          position-anchor: --site-header;
+          z-index: 1;
+          inset-block-start: anchor(bottom);
+          inset-inline: 0;
+          bottom: 0;
+          display: none;
+          flex-direction: column;
+          align-items: start;
+          justify-content: start;
+          gap: var(--space-lg);
+          padding: var(--space-lg) var(--space-md);
+          background: var(--overlay-secondary);
+          border-inline-start: var(--border-base) solid var(--border-secondary);
+          backdrop-filter: blur(var(--overlay-blur));
           opacity: 0;
-          transform: translateX(50%);
+          transition:
+            opacity var(--timing-fast),
+            display var(--timing-fast) allow-discrete,
+            transform var(--timing-fast);
+
+          &.nav-open {
+            display: flex;
+            opacity: 1;
+            transform: translateX(0);
+
+            @starting-style {
+              opacity: 0;
+              transform: translateX(50%);
+            }
+          }
+
+          .nav-item {
+            font-size: var(--font-xl);
+          }
         }
       }
 
-      .nav-item {
-        font-size: var(--font-xl);
+      .lang-button {
+        anchor-name: --lang-button;
       }
-    }
-  }
 
-  .lang-button {
-    anchor-name: --lang-button;
-  }
+      .mobile-menu-toggle {
+        display: none;
 
-  #lang-popover {
-    position-anchor: --lang-button;
-    top: calc(anchor(--lang-button bottom) + var(--space-md));
-    right: anchor(--lang-button);
-    position-area: center bottom;
-    transition-property: opacity, display, overlay, transform;
-    transition-duration: var(--timing-fast);
-    transition-behavior: allow-discrete;
-    display: none;
-    opacity: 0;
-
-    &:popover-open {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-
-      @starting-style {
-        opacity: 0;
-        transform: translateY(10%);
+        @media (max-width: 98ch) {
+          display: block;
+        }
       }
     }
 
-    @media screen and (max-width: 98ch) {
-      font-size: var(--font-2xl);
-    }
+    #lang-popover {
+      position-anchor: --lang-button;
+      top: calc(
+        anchor(--lang-button bottom) + var(--space-md));
+      left: max(anchor(--lang-button left), calc(100% - var(--space-sm)));
+      translate: -100% 0;
+      display: none;
+      opacity: 0;
+      transition-property: opacity, display, overlay, transform;
+      transition-duration: var(--timing-fast);
+      transition-behavior: allow-discrete;
 
-    ul {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xxs);
-      padding: 0;
-    }
-    a {
-      display: block;
-      text-align: center;
-      color: inherit;
-      text-decoration: none;
-      padding: var(--space-xxs) var(--space-sm);
-      border-radius: var(--round-xs);
-      &:hover {
-        background-color: var(--bg-tertiary);
+      &:popover-open {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+
+        @starting-style {
+          opacity: 0;
+          transform: translateY(10%);
+        }
       }
     }
   }
