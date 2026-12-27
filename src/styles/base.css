@@ -336,7 +336,7 @@ small,
 	* + h4,
 	* + h5,
 	* + h6 {
-		margin-block-start: 2rlh;
+		margin-block-start: calc(var(--_flow-space) * 2);
 	}
 
 	&.flow--dense {
@@ -346,7 +346,7 @@ small,
 	img,
 	svg,
 	figure {
-		max-width: 95%;
+		max-width: 100%;
 		margin: var(--_flow-space) auto;
 		border-radius: var(--round-xs);
 
