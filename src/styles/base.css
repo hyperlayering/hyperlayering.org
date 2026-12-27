@@ -556,7 +556,7 @@ small,
 	&.button--full-width,
 	&[data-button-size="full-width" i] {
 		width: 100%;
-		font-size: var(--font-base);	
+		font-size: var(--font-base);
 	}
 
 	&.button--accent,
