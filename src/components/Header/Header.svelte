@@ -97,6 +97,7 @@ const changeLocale = (locale: typeof lang) => {
 
 <style>
   .site-header {
+    anchor-name: --site-header;
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
@@ -158,19 +159,21 @@ const changeLocale = (locale: typeof lang) => {
       }
     }
 
-    @media screen and (max-width: 98ch) {
-      --_mobile-nav-width: 66vw;
-      background-color: var(--bg-secondary);
+    @media screen and (max-width: 96ch) {
+      --_mobile-nav-width: 80vw;
+      position-anchor: --site-header;
+      z-index: 1;
+      background-color: var(--overlay-secondary);
       border-left: solid var(--border-base) var(--border-secondary);
-      padding: var(--space-lg);
-      position: absolute;
-      top: 0;
-      right: 0;
-      height: 100vh;
+      backdrop-filter: blur(var(--overlay-blur));
+      padding: var(--space-md);
+      position: fixed;
+      inset: anchor(bottom) 0 0 auto;
+      height: auto;
       width: var(--_mobile-nav-width);
       flex-direction: column;
       gap: var(--space-md);
-      align-items: start;
+      align-items: end;
       transition-property: opacity, display, transform;
       transition-duration: var(--timing-fast);
       transition-behavior: allow-discrete;
