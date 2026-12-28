@@ -113,7 +113,7 @@ onMount(() => {
   </section>
 
   <section id="lang-popover" class="float-menu" popover="auto">
-    <span class="label">Language</span>
+    <span class="label">{t("nav.lang-menu.label")}</span>
     <ul role="list" class="options-wrapper">
       {#each Object.entries(languages) as [code, label]}
         <li>
