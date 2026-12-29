@@ -48,6 +48,12 @@ onMount(() => {
 });
 </script>
 
+<svelte:window
+  onkeydown={(e) => {
+    if (menuOpen && isMobileLayout && e.key === "Escape") menuOpen = false;
+  }}
+/>
+
 <header class="header row text-sm">
   <a
     aria-label={t("nav.home")}
@@ -70,10 +76,13 @@ onMount(() => {
           {link.label}
         </a>
       {/each}
-      <a translate="no" href={getRelativeLocaleUrl(lang, "/layer-collections")}>
-        <button class="button" data-button-type="ghost">
-          {t("nav.layerCollections")}
-        </button>
+      <a
+        translate="no"
+        href={getRelativeLocaleUrl(lang, "/layer-collections")}
+        class="button try-btn"
+        data-button-type="ghost"
+      >
+        {t("nav.layerCollections")}
       </a>
       <a
         href="https://github.com/svgmap"
@@ -85,6 +94,16 @@ onMount(() => {
       >
         <GitHub></GitHub>
       </a>
+        <a
+          translate="no"
+          href={getRelativeLocaleUrl(lang, "/layer-collections")}
+          class="button mobile-try-btn"
+          data-button-type="ghost"
+          data-button-size="huge"
+          data-button-width="full"
+        >
+          {t("nav.layerCollections")}
+        </a>
     </nav>
     <button
       aria-label={t("nav.lang-btn.label")}
@@ -187,11 +206,10 @@ onMount(() => {
           z-index: 1;
           inset-block-start: anchor(bottom);
           inset-inline: 0;
-          bottom: 0;
+          inset-block-end: 0;
           display: none;
           flex-direction: column;
           align-items: start;
-          justify-content: start;
           gap: var(--space-lg);
           padding: var(--space-lg) var(--space-md);
           background: var(--overlay-secondary);
@@ -217,11 +235,23 @@ onMount(() => {
           .nav-item {
             font-size: var(--font-xl);
           }
+
+          .try-btn {
+            display: none;
+          }
         }
       }
 
       .lang-button {
         anchor-name: --lang-button;
+      }
+
+      .mobile-try-btn {
+        margin-top: auto;
+        display: none;
+        @media (max-width: 98ch) {
+          display: block;
+        }
       }
 
       .mobile-menu-toggle {
@@ -235,8 +265,7 @@ onMount(() => {
 
     #lang-popover {
       position-anchor: --lang-button;
-      top: calc(
-        anchor(--lang-button bottom) + var(--space-md));
+      top: calc(anchor(--lang-button bottom) + var(--space-md));
       left: max(anchor(--lang-button left), calc(100% - var(--space-sm)));
       translate: -100% 0;
       display: none;
