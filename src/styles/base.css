@@ -206,7 +206,7 @@
 		overflow: scroll;
 	}
 
-	a {
+	a:not(.button) {
 		--_link-color: var(--link-color, var(--text-main));
 		color: var(--_link-color);
 		text-decoration-color: inherit;
@@ -535,6 +535,8 @@ small,
 	/* Base button styling */
 	text-box: trim-both cap alphabetic;
 	color: var(--text-color);
+	text-align: center;
+	text-decoration: none;
 	cursor: pointer;
 
 	background-color: var(--button-color);
@@ -553,10 +555,15 @@ small,
 		font-size: var(--font-base);
 	}
 
+	&.button--large,
+	&[data-button-size="huge" i] {
+		padding: var(--space-sm) var(--space-md);
+		font-size: var(--font-xl);
+	}
+
 	&.button--full-width,
-	&[data-button-size="full-width" i] {
+	&[data-button-width="full" i] {
 		width: 100%;
-		font-size: var(--font-base);
 	}
 
 	&.button--accent,
