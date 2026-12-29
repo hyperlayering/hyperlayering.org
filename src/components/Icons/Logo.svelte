@@ -8,6 +8,8 @@
 </script>
 
 <svg
+   aria-hidden="true"
+   focusable="false"
    version="1.1"
    height={size}
    width={size}
