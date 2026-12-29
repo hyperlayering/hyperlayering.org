@@ -3,6 +3,8 @@ let { size = 24, color = "currentColor", className = "" }: IconProps = $props();
 </script>
 
 <svg
+  aria-hidden="true"
+  focusable="false"
   width={size}
   height={size}
   viewBox="0 0 98 96"
