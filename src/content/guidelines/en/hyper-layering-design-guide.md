@@ -8,7 +8,7 @@ showToc: true
 
 ## Logo and Wordmark
 
-<a href="/assets/hla_logo_packages.zip" download="hlaLogo"><button class="button" data-button-size="large">Download Logo Package</button></a>
+<a href="/assets/hla_logo_packages.zip" download="hla_logo_packages"><button class="button" data-button-size="large">Download Logo Package</button></a>
 
 The "Layer H" logo is the main Identifier for HLA, along with 2 different typeface identifiers.
 
