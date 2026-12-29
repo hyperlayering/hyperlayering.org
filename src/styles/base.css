@@ -52,6 +52,10 @@
 		container-name: body;
 		-webkit-font-smoothing: antialiased;
 		line-height: 1.6;
+
+		&:has(nav[data-nav-mobile-open="true"]) {
+			overflow: hidden;
+		}
 	}
 
 	main {
@@ -202,7 +206,7 @@
 		overflow: scroll;
 	}
 
-	a {
+	a:not(.button) {
 		--_link-color: var(--link-color, var(--text-main));
 		color: var(--_link-color);
 		text-decoration-color: inherit;
@@ -531,6 +535,8 @@ small,
 	/* Base button styling */
 	text-box: trim-both cap alphabetic;
 	color: var(--text-color);
+	text-align: center;
+	text-decoration: none;
 	cursor: pointer;
 
 	background-color: var(--button-color);
@@ -547,6 +553,17 @@ small,
 	&.button--large,
 	&[data-button-size="large" i] {
 		font-size: var(--font-base);
+	}
+
+	&.button--large,
+	&[data-button-size="huge" i] {
+		padding: var(--space-sm) var(--space-md);
+		font-size: var(--font-xl);
+	}
+
+	&.button--full-width,
+	&[data-button-width="full" i] {
+		width: 100%;
 	}
 
 	&.button--accent,
@@ -599,6 +616,42 @@ small,
 
 .inline {
 	display: inline;
+}
+
+.float-menu {
+	--_float-menu-min-width: var(--float-menu-min-width, 140px);
+	gap: var(--space-md);
+	min-width: var(--_float-menu-min-width);
+	padding-block: var(--space-xs);
+	font-size: var(--font-base);
+	background-color: var(--bg-secondary);
+	border: var(--border-base) solid var(--border-secondary);
+	border-radius: var(--round-sm);
+
+	.label {
+		display: block;
+		width: 100%;
+		padding-inline: var(--space-xs);
+		margin-block-end: var(--space-xxs);
+		font-weight: bold;
+		color: var(--text-tertiary);
+	}
+
+	.options-wrapper,
+	ul {
+		padding-inline-start: 0;
+		.option,
+		a {
+			display: block;
+			width: 100%;
+			padding: var(--space-xxs) var(--space-xs);
+			text-decoration: none;
+			border-radius: var(--round-xs);
+			&:hover {
+				background-color: var(--bg-secondary--active);
+			}
+		}
+	}
 }
 
 /* === ANIMATIONS === */

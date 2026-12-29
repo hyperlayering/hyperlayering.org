@@ -12,6 +12,9 @@
 	--white: #fff;
 	--black: #000;
 
+	--overlay-opacity: 0.95;
+	--overlay-blur: 5px;
+
 	--neutral-50: oklch(0.98 0 0);
 	--neutral-100: oklch(0.95 0 0);
 	--neutral-150: oklch(0.9 0 0);
@@ -87,6 +90,15 @@
 	--bg-tertiary--active: light-dark(var(--neutral-300), var(--space-700));
 	--bg-inverse--active: light-dark(var(--neutral-800), var(--space-100));
 	--bg-brand--active: light-dark(var(--green-450), var(--green-250));
+	/* Semi-transparent overlay backgrounds */
+	--overlay-primary: oklch(
+		from var(--bg-primary) l c h /
+		var(--overlay-opacity)
+	);
+	--overlay-secondary: oklch(
+		from var(--bg-secondary) l c h /
+		var(--overlay-opacity)
+	);
 
 	--border-active: light-dark(var(--space-850), var(--neutral-50));
 	--border-primary: light-dark(var(--neutral-100), var(--space-800));
