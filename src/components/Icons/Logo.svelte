@@ -1,10 +1,10 @@
 <script lang="ts">
-   let {
-      size = "1em",
-      color = "currentColor",
-      className = "",
-      label = "HLA Logo",
-   }: IconProps = $props();
+let {
+	size = "1em",
+	color = "currentColor",
+	className = "",
+	label = "HLA Logo",
+}: IconProps = $props();
 </script>
 
 <svg
