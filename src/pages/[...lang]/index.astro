@@ -12,72 +12,77 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 export async function getStaticPaths() {
-	const locales = Object.keys(languages);
-	return locales.map((locale) => ({
-		params: { lang: locale !== defaultLang ? locale : undefined },
-	}));
+  const locales = Object.keys(languages);
+  return locales.map((locale) => ({
+    params: { lang: locale !== defaultLang ? locale : undefined },
+  }));
 }
 
 const redirectPaths = Object.fromEntries(
-	locales.map((l) => [l, getRelativeLocaleUrl(l, "/")]),
+  locales.map((l) => [l, getRelativeLocaleUrl(l, "/")]),
 );
 
 const homeContent = await getCollection("home", ({ id, data }) => {
-	const [homeLang] = id.split("/");
-	if (homeLang === lang) return data;
+  const [homeLang] = id.split("/");
+  if (homeLang === lang) return data;
 }).then((data) => {
-	if (data.length === 1) return data[0];
-	else Astro.logger.error("Unexpected Home Page query response");
+  if (data.length === 1) return data[0];
+  else Astro.logger.error("Unexpected Home Page query response");
 });
 ---
 
 <BaseLayout>
   <Fragment slot="head">
-    {
-      lang === defaultLang && (
-        <script
-          is:inline
-          define:vars={{ supported: locales, defaultLang, paths: redirectPaths }}
-        >
-          try {
-            const internal =
-              document.referrer && new URL(document.referrer).origin === location.origin;
+    {lang === defaultLang && <script
+      is:inline
+      define:vars={{ supported: locales, defaultLang, paths: redirectPaths }}
+    >
+      try {
+        const internal =
+          document.referrer &&
+          new URL(document.referrer).origin === location.origin;
 
-            if (!internal) {
-              const saved = localStorage.getItem("locale");
-              const langs = saved ? [saved] : navigator.languages ?? [navigator.language];
+        if (!internal) {
+          const saved = localStorage.getItem("locale");
+          const langs = saved
+            ? [saved]
+            : (navigator.languages ?? [navigator.language]);
 
-              let target = defaultLang;
-              for (const lang of langs) {
-                const code = String(lang).toLowerCase().split("-")[0];
-                if (supported.includes(code)) {
-                  target = code;
-                  break;
-                }
-              }
-
-              if (target !== defaultLang) {
-                location.replace(paths[target] + location.search + location.hash);
-              }
+          let target = defaultLang;
+          for (const lang of langs) {
+            const code = String(lang).toLowerCase().split("-")[0];
+            if (supported.includes(code)) {
+              target = code;
+              break;
             }
-          } catch {}
-        </script>
-      )
-    }
+          }
+
+          if (target !== defaultLang) {
+            location.replace(paths[target] + location.search + location.hash);
+          }
+        }
+      } catch {}
+    </script>}
   </Fragment>
   <main>
     <section class="auto-grid grid-lg landing">
       <div class="landing-intro stack stack--center">
-        <h1 class="header fade-slide-in" translate="no">{homeContent?.data.hero.heading}</h1>
+        <h1 class="header fade-slide-in" translate="no">
+          {homeContent?.data.hero.heading}
+        </h1>
         <p class="subtitle fade-slide-in" style="--delay: 200ms;">
           {homeContent?.data.hero.subheading}
         </p>
         <div class="fade-slide-in" style="--delay: 800ms;">
-          <a href={getRelativeLocaleUrl(lang, "/layer-collections")}
-            ><button translate="no" class="button" data-button-type="accent" data-button-size="large"
-              >{t("nav.layerCollections")}</button
-            ></a
+          <a
+            href={getRelativeLocaleUrl(lang, "/layer-collections")}
+            translate="no"
+            class="button"
+            data-button-type="accent"
+            data-button-size="large"
           >
+            {t("nav.layerCollections")}
+          </a>
         </div>
       </div>
     </section>
@@ -107,32 +112,32 @@ const homeContent = await getCollection("home", ({ id, data }) => {
     </article>
     <article id="about" class="about-section">
       <section class="layout stack" data-state="stack--md">
-        <h2 class="text-center font-wide" translate="no">About Hyper Layering</h2>
+        <h2 class="text-center font-wide" translate="no">
+          About Hyper Layering
+        </h2>
         <hr />
         <div class="stack">
-          {
-            homeContent?.data.aboutHyperLayering.map((section, index) => {
-              return (
-                <Fragment>
-                  <div class="flow about-group">
-                    <h3 class="text-center">{section.sectionTitle}</h3>
-                    <p>{section.sectionBody}</p>
-                  </div>
-                  {homeContent?.data.aboutHyperLayering.length &&
-                  homeContent?.data.aboutHyperLayering.length !== index ? (
-                    <div class="vertical-dots" />
-                  ) : undefined}
-                </Fragment>
-              );
-            })
-          }
+          {homeContent?.data.aboutHyperLayering.map((section, index) => {
+            return (
+              <Fragment>
+                <div class="flow about-group">
+                  <h3 class="text-center">{section.sectionTitle}</h3>
+                  <p>{section.sectionBody}</p>
+                </div>
+                {homeContent?.data.aboutHyperLayering.length &&
+                homeContent?.data.aboutHyperLayering.length !== index ? (
+                  <div class="vertical-dots" />
+                ) : undefined}
+              </Fragment>
+            );
+          })}
           <div class="flow text-lg font-wide font-bold text-center">
-            {
-              homeContent?.data.aboutCloser
-                .split("\n")
-                .filter((s) => s.length > 0)
-                .map((line) => <p class="text-wrap-balance">{line}</p>)
-            }
+            {homeContent?.data.aboutCloser
+              .split("\n")
+              .filter((s) => s.length > 0)
+              .map((line) => (
+                <p class="text-wrap-balance">{line}</p>
+              ))}
           </div>
         </div>
       </section>
