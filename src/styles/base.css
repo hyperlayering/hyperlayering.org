@@ -325,6 +325,12 @@ small,
 	object-fit: cover;
 }
 
+.video {
+	width: 100%;
+	border: var(--border-base) solid var(--border-primary);
+	border-radius: var(--round-sm);
+}
+
 /* === LAYOUTS === */
 
 .flow {
