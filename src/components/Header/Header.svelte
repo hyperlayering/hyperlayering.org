@@ -56,6 +56,7 @@ onMount(() => {
 
 <header class="header row text-sm">
   <a
+    tabindex="-1"
     aria-label={t("nav.home")}
     class="brand row link-unstyled font-wide text-xl font-bold"
     href={getRelativeLocaleUrl(lang, "/")}
